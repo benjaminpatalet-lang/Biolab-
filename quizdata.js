@@ -1,0 +1,167 @@
+/*
+ * BIOLAB — quizdata.js
+ * Banque de questions. Champs : m = module, t = notion (pour « à revoir »), l = niveau (1 facile,
+ * 2 moyen, 3 difficile), k = type (qcm | vf | comp | schema), q = énoncé, o = propositions,
+ * a = indice de la bonne réponse, e = explication, w = explication des distracteurs (même
+ * ordre que o, '' pour la bonne réponse), f = schéma associé {scene, step}.
+ */
+(function (B) {
+  'use strict';
+  var list = [], n = 0;
+  function Q(m, t, l, k, q, o, a, e, w, f) {
+    n++; list.push({ id: 'q' + (n < 10 ? '00' : n < 100 ? '0' : '') + n, m: m, t: t, l: l, k: k, q: q, o: o, a: a, e: e, w: w || null, f: f || null });
+  }
+  var VF = ['Vrai', 'Faux'];
+
+  /* ---------------- Module A : cellule et chromosomes ---------------- */
+  Q('cellule', 'Cellule et noyau', 1, 'qcm', 'Où se trouve l\'ADN dans une cellule eucaryote ?', ['Dans le noyau', 'Dans le cytoplasme uniquement', 'Dans la membrane', 'Dans les ribosomes'], 0,
+    'L\'ADN est contenu dans le noyau (les mitochondries en contiennent aussi un peu, mais l\'essentiel de l\'information génétique est nucléaire).');
+  Q('cellule', 'Chromosomes et chromatides', 1, 'vf', 'Chromatine et chromosomes sont deux états de condensation du même ADN.', VF, 0,
+    'La chromatine est l\'ADN décondensé (interphase) ; les chromosomes sont l\'ADN condensé visible pendant la division.');
+  Q('cellule', 'Chromosomes et chromatides', 1, 'qcm', 'Combien de molécules d\'ADN contient un chromosome à deux chromatides ?', ['Une', 'Deux', 'Quatre', 'Aucune'], 1,
+    'Après la réplication, chaque chromosome contient deux molécules d\'ADN identiques, une par chromatide.');
+  Q('cellule', 'Chromosomes et chromatides', 2, 'qcm', 'Une cellule a 2n = 6 chromosomes. Juste après la réplication de l\'ADN, elle contient :', ['6 chromosomes et 6 chromatides', '6 chromosomes et 12 chromatides', '12 chromosomes et 12 chromatides', '12 chromosomes et 24 chromatides'], 1,
+    'La réplication double le nombre de chromatides (12) mais pas le nombre de chromosomes (6) : chaque chromosome possède deux chromatides.',
+    ['Il y a 12 chromatides après réplication, pas 6.', '', 'Le nombre de chromosomes ne change pas à la réplication.', 'Ni les chromosomes ni les chromatides ne sont multipliés par 4.']);
+  Q('cellule', 'Homologues et ploïdie', 1, 'qcm', 'Deux chromosomes homologues sont :', ['Deux chromatides d\'un même chromosome', 'Deux chromosomes de même taille portant les mêmes gènes, l\'un maternel et l\'autre paternel', 'Deux copies identiques issues d\'une réplication', 'Deux chromosomes de paires différentes'], 1,
+    'Les homologues forment une paire : mêmes gènes aux mêmes emplacements, un hérité de chaque parent.',
+    ['Ce sont des chromatides sœurs, pas des homologues.', '', 'Cela décrit les chromatides sœurs.', 'Les homologues appartiennent à la MÊME paire.']);
+  Q('cellule', 'Homologues et ploïdie', 2, 'vf', 'Deux chromosomes homologues portent toujours exactement les mêmes allèles.', VF, 1,
+    'Ils portent les mêmes gènes, mais pas forcément les mêmes allèles (versions du gène) : par exemple A sur l\'un, a sur l\'autre.');
+  Q('cellule', 'Homologues et ploïdie', 1, 'qcm', 'Une cellule somatique humaine a 2n = 46. Un gamète humain contient :', ['46 chromosomes', '23 chromosomes', '92 chromosomes', '2 chromosomes'], 1,
+    'Un gamète est haploïde : n = 23, un chromosome de chacune des 23 paires.');
+  Q('cellule', 'Chromosomes et chromatides', 2, 'qcm', 'Quelle structure maintient ensemble les deux chromatides sœurs ?', ['Le fuseau', 'Le centromère', 'L\'enveloppe nucléaire', 'Le nucléole'], 1,
+    'Le centromère est la région où les chromatides sœurs sont attachées ; c\'est aussi le point d\'ancrage des fibres du fuseau.');
+
+  /* ---------------- Module B : mitose ---------------- */
+  Q('mitose', 'Mitose : résultat', 1, 'qcm', 'Une mitose produit :', ['Deux cellules filles identiques à la cellule mère', 'Quatre cellules haploïdes', 'Deux cellules haploïdes différentes', 'Une cellule à 4n chromosomes'], 0,
+    'La mitose conserve le nombre de chromosomes (2n → 2n) et l\'information génétique : deux cellules filles génétiquement identiques.');
+  Q('mitose', 'Mitose : phases', 1, 'qcm', 'À quel moment l\'ADN est-il répliqué avant une mitose ?', ['En prophase', 'En métaphase', 'En interphase (phase S)', 'En télophase'], 2,
+    'La réplication a lieu en interphase, avant que la division commence.');
+  Q('mitose', 'Mitose : phases', 1, 'qcm', 'Que se sépare-t-il à l\'anaphase d\'une mitose ?', ['Les chromosomes homologues', 'Les chromatides sœurs', 'Les deux brins d\'ADN', 'Les deux noyaux'], 1,
+    'Les centromères se divisent et les chromatides sœurs migrent vers des pôles opposés. Les homologues ne s\'apparient pas en mitose.');
+  Q('mitose', 'Mitose : phases', 1, 'vf', 'En métaphase, les chromosomes sont alignés sur la plaque équatoriale.', VF, 0,
+    'C\'est la caractéristique de la métaphase : centromères dans le plan équatorial, chromosomes au maximum de leur condensation.');
+  Q('mitose', 'Mitose : phases', 2, 'qcm', 'Quel est l\'ordre correct des phases de la mitose ?', ['Prophase, anaphase, métaphase, télophase', 'Prophase, métaphase, anaphase, télophase', 'Métaphase, prophase, anaphase, télophase', 'Prophase, métaphase, télophase, anaphase'], 1,
+    'Mnémotechnique : PMAT — Prophase, Métaphase, Anaphase, Télophase (la prométaphase se place entre prophase et métaphase).');
+  Q('mitose', 'Mitose : phases', 2, 'qcm', 'Une cellule 2n = 4 est en métaphase de mitose. Elle contient :', ['4 chromosomes et 4 chromatides', '4 chromosomes et 8 chromatides', '8 chromosomes et 8 chromatides', '2 chromosomes et 4 chromatides'], 1,
+    'Les 4 chromosomes ont été répliqués : ils ont chacun deux chromatides, soit 8 chromatides.');
+  Q('mitose', 'Mitose : phases', 2, 'schema', 'Quelle phase ce schéma représente-t-il ? (chromosomes séparés en deux lots aux pôles, fuseau encore visible, pas de noyaux)', ['Métaphase', 'Fin d\'anaphase', 'Télophase', 'Prophase'], 1,
+    'Deux lots complets de chromosomes à une chromatide sont aux pôles, mais les enveloppes nucléaires ne sont pas encore reformées : fin d\'anaphase.',
+    ['En métaphase les chromosomes sont alignés au centre.', '', 'En télophase les noyaux se reforment autour des lots.', 'En prophase les chromosomes viennent de se condenser, le fuseau se forme.'], { scene: 'mitose', step: 6 });
+  Q('mitose', 'Mitose : phases', 2, 'schema', 'Dans ce schéma d\'une cellule 2n = 4, combien y a-t-il de chromosomes et de chromatides ?', ['4 chromosomes, 4 chromatides', '4 chromosomes, 8 chromatides', '8 chromosomes, 8 chromatides', '2 chromosomes, 8 chromatides'], 1,
+    'On compte les centromères pour les chromosomes (4) et les bras doubles pour les chromatides (8).', null, { scene: 'mitose', step: 4 });
+  Q('mitose', 'Mitose : résultat', 3, 'comp', 'Pourquoi les deux cellules filles ont-elles la même information génétique que la cellule mère ?', ['Parce que les homologues se séparent', 'Parce que l\'ADN est répliqué avant la division et que les chromatides sœurs se répartissent une à une dans chaque cellule', 'Parce qu\'il y a un crossing-over', 'Parce que la cellule fabrique de l\'ADN pendant la cytocinèse'], 1,
+    'Deux faits suffisent : réplication préalable (deux copies identiques) + séparation des chromatides sœurs (chaque cellule fille en reçoit une).',
+    ['La séparation des homologues est propre à la méiose I.', '', 'Le crossing-over appartient à la méiose.', 'L\'ADN est répliqué avant, pas pendant la cytocinèse.']);
+  Q('mitose', 'Mitose : phases', 2, 'vf', 'Pendant la mitose, les chromosomes homologues s\'apparient en bivalents.', VF, 1,
+    'L\'appariement des homologues en bivalents n\'existe qu\'en prophase I de la méiose.');
+  Q('mitose', 'Mitose : phases', 3, 'qcm', 'À la fin de l\'anaphase (avant la cytocinèse), une cellule 2n = 4 contient au total :', ['4 chromosomes à 2 chromatides', '8 chromosomes à 1 chromatide', '4 chromosomes à 1 chromatide', '8 chromosomes à 2 chromatides'], 1,
+    'Les 8 chromatides sont devenues 8 chromosomes à une chromatide : 4 à chaque pôle.');
+  Q('mitose', 'Mitose : phases', 1, 'qcm', 'La cytocinèse correspond à :', ['La division du cytoplasme', 'La réplication de l\'ADN', 'La condensation des chromosomes', 'La séparation des chromatides'], 0,
+    'La cytocinèse sépare le cytoplasme et donne les deux cellules filles.');
+
+  /* ---------------- Module C : méiose ---------------- */
+  Q('meiose', 'Méiose : divisions', 1, 'qcm', 'À partir d\'une cellule diploïde, la méiose produit :', ['Deux cellules diploïdes identiques', 'Quatre cellules haploïdes génétiquement différentes', 'Quatre cellules diploïdes', 'Deux cellules haploïdes identiques'], 1,
+    'Deux divisions successives donnent 4 cellules haploïdes, toutes différentes grâce au brassage.');
+  Q('meiose', 'Méiose : divisions', 1, 'vf', 'La méiose comprend deux divisions successives.', VF, 0,
+    'Méiose I (réductionnelle) puis méiose II (équationnelle), séparées sans nouvelle réplication.');
+  Q('meiose', 'Méiose : divisions', 2, 'qcm', 'Qu\'est-ce qui se sépare en anaphase I ?', ['Les chromatides sœurs', 'Les chromosomes homologues', 'Les brins d\'ADN', 'Les centromères'], 1,
+    'Les homologues d\'une paire migrent vers des pôles opposés ; les centromères ne se divisent pas.');
+  Q('meiose', 'Méiose : divisions', 2, 'qcm', 'Qu\'est-ce qui se sépare en anaphase II ?', ['Les chromosomes homologues', 'Les chromatides sœurs', 'Les bivalents', 'Les nucléoles'], 1,
+    'Comme en mitose, les centromères se divisent et les chromatides sœurs se séparent.');
+  Q('meiose', 'Méiose : divisions', 2, 'vf', 'L\'ADN est répliqué entre la méiose I et la méiose II.', VF, 1,
+    'Il n\'y a qu\'une seule réplication, avant la méiose I. C\'est ce qui permet de passer de 2n à n puis de partager les chromatides.');
+  Q('meiose', 'Brassage génétique', 2, 'qcm', 'Le crossing-over est un échange de segments entre :', ['Chromatides sœurs d\'un même chromosome', 'Chromatides non-sœurs de chromosomes homologues', 'Chromosomes de paires différentes', 'Deux cellules filles'], 1,
+    'Il a lieu en prophase I, au niveau des chiasmas du bivalent, entre chromatides non-sœurs.',
+    ['Les chromatides sœurs sont identiques : un échange ne changerait rien.', '', 'Il faut des chromosomes homologues appariés.', 'Il se produit à l\'intérieur d\'une cellule, avant sa division.']);
+  Q('meiose', 'Brassage génétique', 3, 'qcm', 'Sans crossing-over, combien de types de gamètes un individu 2n = 6 peut-il produire par brassage interchromosomique ?', ['3', '6', '8', '64'], 2,
+    '2ⁿ combinaisons avec n = 3 paires : 2³ = 8.',
+    ['3 est le nombre de paires, pas de combinaisons.', '6 est 2n.', '', '64 serait 2⁶ : on compte les paires, pas les chromosomes.']);
+  Q('meiose', 'Brassage génétique', 2, 'schema', 'Que montre ce schéma de prophase I ?', ['Une séparation des chromatides sœurs', 'Un crossing-over entre chromatides non-sœurs d\'un bivalent', 'Une réplication de l\'ADN', 'Une cytocinèse'], 1,
+    'Les deux homologues sont appariés en bivalent et des segments sont échangés aux chiasmas.', null, { scene: 'meiose', step: 3 });
+  Q('meiose', 'Méiose : divisions', 2, 'schema', 'Après la télophase I, chaque cellule fille est :', ['Diploïde, chromosomes à 1 chromatide', 'Haploïde, chromosomes à 2 chromatides', 'Haploïde, chromosomes à 1 chromatide', 'Diploïde, chromosomes à 2 chromatides'], 1,
+    'Les homologues ont été séparés (n chromosomes) mais les chromatides sœurs sont encore associées : chaque chromosome a 2 chromatides.', null, { scene: 'meiose', step: 6 });
+  Q('meiose', 'Brassage génétique', 3, 'comp', 'Pourquoi deux gamètes produits par un même individu sont-ils en général génétiquement différents ?', ['Parce que l\'ADN est réparé au hasard', 'Grâce au crossing-over et à la répartition aléatoire des homologues en anaphase I', 'Parce que la méiose est une mitose rapide', 'Parce que les chromatides sœurs sont différentes'], 1,
+    'Deux sources de brassage : intrachromosomique (crossing-over) et interchromosomique (orientation aléatoire des bivalents).');
+  Q('meiose', 'Méiose : divisions', 1, 'qcm', 'Combien de chromosomes contient un gamète humain ?', ['46', '23', '92', '44'], 1, 'Un gamète est haploïde : n = 23.');
+  Q('meiose', 'Méiose : divisions', 3, 'qcm', 'Quelle étape est propre à la méiose (absente de la mitose) ?', ['La condensation des chromosomes', 'L\'appariement des homologues en bivalents puis leur séparation en anaphase I', 'La séparation des chromatides sœurs', 'La reformation des noyaux'], 1,
+    'Les trois autres événements existent aussi en mitose ; seul le comportement des homologues (appariement puis séparation) est spécifique de la méiose I.');
+
+  /* ---------------- Module D : structure de l'ADN ---------------- */
+  Q('adn', 'Structure de l\'ADN', 1, 'qcm', 'Quelles sont les quatre bases azotées de l\'ADN ?', ['A, U, G, C', 'A, T, G, C', 'A, T, U, C', 'T, U, G, C'], 1, 'Adénine, thymine, guanine, cytosine. L\'uracile (U) est propre à l\'ARN.');
+  Q('adn', 'Structure de l\'ADN', 1, 'qcm', 'Quel est le brin complémentaire de ATGC ?', ['TACG', 'CGTA', 'ATGC', 'UACG'], 0, 'A↔T et G↔C : ATGC → TACG.',
+    ['', 'C’est le brin inversé et non complémentaire (A↔T, G↔C position par position).', 'Ce serait le même brin.', 'Il n\'y a pas d\'uracile dans l\'ADN.']);
+  Q('adn', 'Structure de l\'ADN', 1, 'vf', 'L\'adénine s\'apparie avec la guanine.', VF, 1, 'A s\'apparie avec T, et G avec C.');
+  Q('adn', 'Structure de l\'ADN', 2, 'qcm', 'Combien de liaisons hydrogène unissent G et C ?', ['1', '2', '3', '4'], 2, 'A-T : 2 liaisons ; G-C : 3 liaisons.');
+  Q('adn', 'Structure de l\'ADN', 2, 'qcm', 'Où se trouve le squelette sucre-phosphate d\'une molécule d\'ADN ?', ['À l\'intérieur, entre les bases', 'À l\'extérieur de la double hélice', 'Seulement à une extrémité', 'Il n\'y en a pas'], 1,
+    'Chaque brin est un squelette sucre-phosphate externe ; les bases pointent vers l\'intérieur et s\'apparient.');
+  Q('adn', 'Structure de l\'ADN', 2, 'qcm', 'Un ADN double brin contient 20 % de thymine. Quel est le pourcentage de cytosine ?', ['20 %', '30 %', '40 %', '60 %'], 1,
+    'T = A = 20 % donc A + T = 40 %. Il reste 60 % pour G + C, soit 30 % chacun.', ['', '', '', '']);
+  Q('adn', 'Structure de l\'ADN', 3, 'qcm', 'Un brin d\'ADN s\'écrit 5′-ATTGCC-3′. Son brin complémentaire, écrit en face de lui et lu de 3′ vers 5′, est :', ['3′-TAACGG-5′', '3′-ATTGCC-5′', '3′-CGGTAA-5′', '3′-UAACGG-5′'], 0,
+    'On complète base à base (A↔T, G↔C) : T A A C G G. Les brins sont antiparallèles : le complémentaire se lit de 3′ vers 5′ quand on le place face au brin 5′→3′.',
+    ['', 'Cette séquence est identique au brin donné : ce n\'est pas un complémentaire.', 'Cette séquence est inversée, pas complémentaire.', 'L\'uracile n\'existe pas dans l\'ADN.']);
+  Q('adn', 'Structure de l\'ADN', 2, 'qcm', 'Un nucléotide d\'ADN est formé de :', ['Un phosphate, un ribose, une base', 'Un phosphate, un désoxyribose, une base', 'Un sucre et un acide aminé', 'Deux bases appariées'], 1, 'Phosphate + désoxyribose + base azotée (A, T, G ou C). Le ribose est le sucre de l\'ARN.');
+  Q('adn', 'Structure de l\'ADN', 2, 'vf', 'L\'ADN contient de l\'uracile.', VF, 1, 'L\'uracile remplace la thymine dans l\'ARN.');
+  Q('adn', 'Structure de l\'ADN', 3, 'comp', 'Pourquoi une molécule d\'ADN riche en paires G-C résiste-t-elle mieux à la chaleur ?', ['Parce que G-C est liée par 3 liaisons hydrogène, contre 2 pour A-T', 'Parce que G et C sont des purines', 'Parce que G-C contient du ribose', 'Parce que G-C est liée par des liaisons covalentes'], 0,
+    'Plus de liaisons hydrogène à rompre : la séparation des brins demande plus d\'énergie.');
+
+  /* ---------------- Module E : réplication ---------------- */
+  Q('replication', 'Réplication', 1, 'qcm', 'À quel moment la réplication de l\'ADN a-t-elle lieu ?', ['Pendant la phase S de l\'interphase', 'Pendant l\'anaphase', 'Pendant la cytocinèse', 'Pendant la traduction'], 0, 'Avant la division, en phase S de l\'interphase.');
+  Q('replication', 'Réplication', 1, 'qcm', 'Quelle enzyme ouvre la double hélice ?', ['ADN polymérase', 'Hélicase', 'Ligase', 'ARN polymérase'], 1, 'L\'hélicase rompt les liaisons hydrogène entre les bases.');
+  Q('replication', 'Réplication', 1, 'qcm', 'Quel est le rôle de l\'ADN polymérase ?', ['Ouvrir la double hélice', 'Ajouter les nucléotides complémentaires en face du brin matrice', 'Relier les fragments', 'Fabriquer l\'ARN messager'], 1, 'Elle assemble le nouveau brin dans le sens 5′→3′.');
+  Q('replication', 'Réplication', 2, 'qcm', 'Que fait la ligase ?', ['Elle sépare les brins', 'Elle relie les fragments du brin synthétisé de façon discontinue', 'Elle lit le code génétique', 'Elle répare la membrane'], 1, 'La ligase soude les fragments pour obtenir un brin continu.');
+  Q('replication', 'Réplication', 2, 'qcm', 'Que signifie « réplication semi-conservative » ?', ['Les deux molécules filles sont entièrement neuves', 'Chaque molécule fille contient un brin ancien et un brin nouveau', 'Une molécule fille est entièrement ancienne', 'Seule la moitié de l\'ADN est copiée'], 1,
+    'Chaque brin parental sert de matrice : chaque molécule fille conserve un brin d\'origine.',
+    ['Ce serait une réplication « dispersive » ou totale, pas semi-conservative.', '', 'Ce serait le modèle conservatif.', 'Tout l\'ADN est copié.']);
+  Q('replication', 'Réplication', 2, 'vf', 'Les deux molécules d\'ADN obtenues sont identiques à la molécule mère (en l\'absence d\'erreur).', VF, 0, 'La complémentarité des bases garantit la même séquence.');
+  Q('replication', 'Réplication', 3, 'comp', 'Le brin matrice a la séquence 3′-TACGGA-5′. Quelle est la séquence du brin néosynthétisé (lue de 5′ à 3′) ?', ['5′-ATGCCT-3′', '5′-TCCGTA-3′', '5′-AUGCCU-3′', '5′-TACGGA-3′'], 0,
+    'On complète base à base (A T G C C T) face au brin matrice ; le brin neuf est antiparallèle, donc lu de 5′ à 3′ il s\'écrit ATGCCT. Pas d\'uracile en réplication.',
+    ['', 'Séquence inversée, non complémentaire.', 'L\'uracile n\'existe que dans l\'ARN (transcription).', 'Ce serait la séquence du brin matrice lui-même.']);
+  Q('replication', 'Réplication', 3, 'comp', 'Des bactéries sont cultivées sur ¹⁵N (ADN lourd) puis transférées sur ¹⁴N (léger). Après UNE génération, toutes les molécules d\'ADN ont une densité intermédiaire. Ce résultat est compatible avec :', ['Une réplication semi-conservative', 'Une réplication conservative', 'Aucun modèle', 'Une absence de réplication'], 0,
+    'Dans le modèle conservatif on obtiendrait une molécule lourde et une légère (deux bandes). Une seule bande intermédiaire correspond à des molécules à un brin lourd et un brin léger (Meselson et Stahl).');
+  Q('replication', 'Réplication', 2, 'schema', 'Ce schéma de fin de réplication montre que chaque molécule fille contient :', ['Deux brins anciens', 'Deux brins neufs', 'Un brin ancien et un brin neuf', 'Un brin d\'ARN'], 2,
+    'Les brins neufs (en pointillés jaunes) sont associés à un brin ancien : réplication semi-conservative.', null, { scene: 'replication', step: 5 });
+
+  /* ---------------- Module F : mutations ---------------- */
+  Q('mutations', 'Mutations', 1, 'qcm', 'Une substitution est :', ['L\'ajout d\'un nucléotide', 'La perte d\'un nucléotide', 'Le remplacement d\'un nucléotide par un autre', 'Une modification du nombre de chromosomes'], 2, 'La longueur de la séquence ne change pas.');
+  Q('mutations', 'Mutations', 1, 'vf', 'Toute mutation modifie la protéine.', VF, 1, 'Une mutation silencieuse change l\'ADN mais pas la protéine (code redondant) ; une mutation peut aussi toucher une zone non codante.');
+  Q('mutations', 'Mutations', 2, 'qcm', 'Le codon GAA (Glu) devient GAG (Glu). Cette mutation est :', ['Faux-sens', 'Non-sens', 'Silencieuse', 'Un décalage du cadre de lecture'], 2, 'GAA et GAG codent tous deux l\'acide glutamique : la protéine est inchangée.');
+  Q('mutations', 'Mutations', 2, 'qcm', 'Le codon GAA (Glu) devient TAA. Cette mutation est :', ['Silencieuse', 'Faux-sens', 'Non-sens', 'En phase'], 2, 'TAA est un codon stop : la traduction s\'arrête prématurément.');
+  Q('mutations', 'Mutations', 2, 'qcm', 'Le codon GAA (Glu) devient GTA (Val). Cette mutation est :', ['Silencieuse', 'Faux-sens', 'Non-sens', 'Un décalage du cadre'], 1, 'Un acide aminé (Glu) est remplacé par un autre (Val) : faux-sens.');
+  Q('mutations', 'Mutations', 2, 'qcm', 'Qu\'entraîne la délétion d\'un seul nucléotide au milieu d\'un gène ?', ['Un décalage du cadre de lecture', 'Une mutation silencieuse', 'Aucune conséquence', 'La perte exacte d\'un acide aminé'], 0,
+    '1 n\'est pas un multiple de 3 : tous les codons situés après la mutation sont modifiés.');
+  Q('mutations', 'Mutations', 3, 'qcm', 'Que provoque l\'insertion de 3 nucléotides à l\'intérieur d\'un gène (hors codon stop) ?', ['Un décalage du cadre de lecture', 'Le maintien du cadre : un acide aminé de plus (et éventuellement un changement local)', 'Systématiquement un codon stop', 'Aucune modification de la séquence'], 1,
+    '3 est un multiple de 3 : les codons suivants restent lus dans le même cadre.');
+  Q('mutations', 'Mutations', 3, 'comp', 'Dans ATGGCTGAATTC…, on insère un T entre ATG et GCT : ATGTGCTGAATTC… Quelle est la séquence protéique obtenue ?', ['Met-Cys, puis arrêt (codon TGA)', 'Met-Ala-Glu-Phe', 'Met-Cys-Trp-Ile', 'Inchangée'], 0,
+    'Nouveaux codons : ATG TGC TGA… = Met, Cys, Stop. L\'insertion d\'un nucléotide a décalé le cadre et fait apparaître un stop.');
+  Q('mutations', 'Mutations', 2, 'vf', 'Une mutation survenue dans une cellule de la peau sera transmise aux enfants.', VF, 1, 'Seules les mutations des cellules de la lignée germinale (gamètes) peuvent être transmises.');
+  Q('mutations', 'Mutations', 2, 'qcm', 'La trisomie 21 (trois chromosomes 21) est :', ['Une mutation génique par substitution', 'Une anomalie chromosomique', 'Une mutation silencieuse', 'Un décalage du cadre de lecture'], 1, 'Elle modifie le nombre de chromosomes, pas la séquence d\'un gène.');
+  Q('mutations', 'Mutations', 3, 'qcm', 'Dans la drépanocytose, le codon GAG devient GTG (Glu → Val). Il s\'agit d\'une mutation :', ['Silencieuse', 'Faux-sens', 'Non-sens', 'Par délétion'], 1, 'Un acide aminé est remplacé par un autre : faux-sens (le changement modifie l\'hémoglobine).');
+  Q('mutations', 'Mutations', 2, 'qcm', 'Pourquoi certaines substitutions sont-elles silencieuses ?', ['Parce que l\'ADN n\'est pas lu', 'Parce que le code génétique est redondant', 'Parce que la protéine est toujours réparée', 'Parce que l\'ARN corrige l\'erreur'], 1, 'Plusieurs codons peuvent coder le même acide aminé (par exemple GAA et GAG pour Glu).');
+
+  /* ---------------- Module G : transcription et traduction ---------------- */
+  Q('proteines', 'Transcription', 1, 'qcm', 'La transcription produit :', ['Une protéine', 'Un ARN messager', 'Une nouvelle molécule d\'ADN', 'Un acide aminé'], 1, 'Elle copie un gène en ARN messager.');
+  Q('proteines', 'Transcription', 1, 'qcm', 'Quelle base est présente dans l\'ARN à la place de la thymine ?', ['Adénine', 'Uracile', 'Guanine', 'Cytosine'], 1, 'L\'ARN contient de l\'uracile (U) qui s\'apparie avec A.');
+  Q('proteines', 'Traduction', 1, 'qcm', 'Où la traduction a-t-elle lieu ?', ['Dans le noyau', 'Sur les ribosomes, dans le cytoplasme', 'Dans la membrane nucléaire', 'Dans le chromosome'], 1, 'Les ribosomes lisent l\'ARNm dans le cytoplasme.');
+  Q('proteines', 'Transcription', 1, 'qcm', 'Quelle enzyme réalise la transcription ?', ['Hélicase', 'ARN polymérase', 'Ligase', 'ADN polymérase'], 1, 'L\'ARN polymérase lit le brin matrice et assemble l\'ARNm.');
+  Q('proteines', 'Transcription', 2, 'comp', 'Le brin matrice est 3′-TACGGA-5′. Quelle est la séquence de l\'ARNm (5′→3′) ?', ['5′-AUGCCU-3′', '5′-ATGCCT-3′', '5′-UACGGA-3′', '5′-TUGCCA-3′'], 0,
+    'On apparie base à base : T→A, A→U, C→G, G→C, G→C, A→U : AUGCCU. L\'ARNm a la séquence du brin codant avec U à la place de T.',
+    ['', 'Il ne peut pas y avoir de T dans l\'ARN.', 'Ce serait une copie du brin matrice, pas son complémentaire.', 'T ne peut pas figurer dans l\'ARN.']);
+  Q('proteines', 'Traduction', 2, 'qcm', 'Le codon AUG est reconnu par l\'anticodon :', ['AUG', 'UAC', 'TAC', 'GCA'], 1, 'L\'anticodon est complémentaire du codon (A↔U, G↔C) : AUG ↔ UAC. Pas de T dans l\'ARN.');
+  Q('proteines', 'Code génétique', 2, 'qcm', 'Que code le codon AUG ?', ['Un codon stop', 'La méthionine, au début de la traduction', 'La glycine', 'L\'uracile'], 1, 'AUG est le codon d\'initiation et code la méthionine.');
+  Q('proteines', 'Code génétique', 2, 'vf', 'Le code génétique est redondant : plusieurs codons peuvent coder le même acide aminé.', VF, 0, '61 codons pour 20 acides aminés ; 3 codons stop.');
+  Q('proteines', 'Traduction', 3, 'comp', 'L\'ARNm 5′-AUGGCUGAAUUCUAA-3′ est traduit. Quelle chaîne est obtenue ?', ['Met-Ala-Glu-Phe', 'Met-Ala-Glu-Phe-Stop (le Stop n\'est pas un acide aminé)', 'Met-Ala-Asp-Phe', 'Met-Gly-Glu-Phe'], 0,
+    'AUG GCU GAA UUC UAA = Met-Ala-Glu-Phe puis codon stop : la chaîne a 4 acides aminés.',
+    ['', 'Le stop n\'est pas un acide aminé ; ce libellé est trompeur.', 'GAA code Glu (GAU/GAC codent Asp).', 'GCU code Ala (la glycine est codée par GGN).']);
+  Q('proteines', 'Traduction', 2, 'schema', 'Quel événement ce schéma montre-t-il ?', ['L\'initiation de la transcription', 'La terminaison de la traduction au codon stop', 'La réplication', 'Une anaphase'], 1,
+    'Le ribosome arrive sur UAA : un facteur de terminaison se fixe et la chaîne polypeptidique est libérée.', null, { scene: 'traduction', step: 4 });
+  Q('proteines', 'Transcription', 2, 'schema', 'Ce schéma représente :', ['La transcription : ARN polymérase et ARNm en cours de synthèse', 'La traduction', 'La réplication', 'Un crossing-over'], 0,
+    'L\'ARN polymérase lit le brin matrice et allonge l\'ARNm (avec de l\'uracile).', null, { scene: 'transcription', step: 2 });
+  Q('proteines', 'Traduction', 2, 'qcm', 'Quelle molécule apporte les acides aminés au ribosome ?', ['L\'ARNm', 'L\'ARNt', 'L\'ADN polymérase', 'Le fuseau'], 1, 'Chaque ARNt porte un acide aminé et un anticodon complémentaire d\'un codon.');
+  Q('proteines', 'Traduction', 3, 'comp', 'Un gène code une protéine de 100 acides aminés. Quelle est la longueur minimale de la région codante de l\'ARNm, codon stop compris ?', ['300 nucléotides', '303 nucléotides', '100 nucléotides', '306 nucléotides'], 1,
+    '100 codons pour les acides aminés (300 nucléotides) + 1 codon stop (3 nucléotides) = 303.');
+  Q('proteines', 'Code génétique', 3, 'qcm', 'Combien de codons stop compte le code génétique standard ?', ['1', '2', '3', '4'], 2, 'UAA, UAG et UGA (soit TAA, TAG, TGA sur le brin codant).');
+
+  B.quizdata = list;
+})(window.BIOLAB = window.BIOLAB || {});

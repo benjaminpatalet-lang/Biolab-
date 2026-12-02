@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1d3a">
+<title>BIOLAB — Mon laboratoire de génétique</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <button id="btn-back" class="icon-btn" aria-label="Retour" hidden>‹</button>
+  <h1 id="title">BIOLAB</h1>
+  <button id="btn-theme" class="icon-btn" aria-label="Changer de thème">◐</button>
+</header>
+<main id="view" tabindex="-1"></main>
+<nav id="tabbar" aria-label="Navigation principale">
+  <a href="#/" data-r="home"><span>⌂</span>Accueil</a>
+  <a href="#/cours" data-r="cours"><span>▤</span>Cours</a>
+  <a href="#/labo" data-r="labo"><span>⚗</span>Labo</a>
+  <a href="#/quiz" data-r="quiz"><span>?</span>Quiz</a>
+  <a href="#/progression" data-r="progression"><span>▥</span>Suivi</a>
+</nav>
+<noscript>BIOLAB a besoin de JavaScript.</noscript>
+<script src="engine.js"></script>
+<script src="store.js"></script>
+<script src="genetics.js"></script>
+<script src="content.js"></script>
+<script src="quizdata.js"></script>
+<script src="scenes.js"></script>
+<script src="schemas.js"></script>
+<script src="lab.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
