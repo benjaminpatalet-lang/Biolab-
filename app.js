@@ -47,6 +47,8 @@
   }
   var MODS = B.content.MODULES;
   function modOf(id) { return B.content.byId(id); }
+  /* onglets d'un module : « Cours » en premier quand un cours détaillé existe */
+  function tabsOf(m) { return B.cours && B.cours.has(m.id) ? [['cours', 'Cours']].concat(m.tabs) : m.tabs; }
 
   /* ---------- accueil ---------- */
   function home() {
@@ -97,15 +99,18 @@
   /* ---------- page d'un module ---------- */
   function module_(id, tab) {
     var m = modOf(id); if (!m) { location.hash = '#/cours'; return; }
-    tab = m.tabs.some(function (t) { return t[0] === tab; }) ? tab : m.tabs[0][0];
+    var tabs = tabsOf(m);
+    tab = tabs.some(function (t) { return t[0] === tab; }) ? tab : tabs[0][0];
     setScreen(m.letter + ' · ' + m.title, id === 'mutations' && tab === 'labo' ? 'labo' : 'cours', '#/cours'); fresh();
     S.markViewed(id);
     var inner = document.createElement('div');
-    view.innerHTML = '<div class="tabs" role="tablist">' + m.tabs.map(function (t) {
+    view.innerHTML = '<div class="tabs" role="tablist">' + tabs.map(function (t) {
       return '<a class="chip" role="tab" aria-pressed="' + (t[0] === tab) + '" aria-selected="' + (t[0] === tab) + '" href="#/m/' + id + '/' + t[0] + '">' + esc(t[1]) + '</a>'; }).join('') + '</div>';
     view.appendChild(inner);
     var scenes = { anim: id, trans: 'transcription', trad: 'traduction' };
-    if (tab === 'fiche') {
+    if (tab === 'cours') {
+      current = B.cours.render(inner, id); S.markViewed(id + ':cours');
+    } else if (tab === 'fiche') {
       inner.innerHTML = ficheHTML(m); fillSnaps(m, inner); S.markViewed(id + ':fiche');
     } else if (tab === 'schema') {
       current = id === 'cellule' ? B.schemas.cell(inner) : B.schemas.dna(inner);

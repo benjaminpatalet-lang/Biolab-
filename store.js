@@ -64,6 +64,13 @@
     return 'new';
   }
 
+  /* enregistre une réponse isolée (mini-question d'un cours) sur une notion */
+  function recordTopic(topic, ok) {
+    var d = get(), t = d.topics[topic] || (d.topics[topic] = { ok: 0, ko: 0, last: true });
+    if (ok) t.ok++; else t.ko++;
+    t.last = !!ok; save();
+  }
+
   function labOp() { get().lab.ops++; save(); }
   function labSession() { get().lab.sessions++; save(); }
   function setSetting(k, v) { get().settings[k] = v; save(); }
@@ -73,6 +80,6 @@
     save();
   }
 
-  B.store = { get: get, save: save, markViewed: markViewed, addResult: addResult, topicState: topicState,
+  B.store = { get: get, save: save, markViewed: markViewed, addResult: addResult, recordTopic: recordTopic, topicState: topicState,
     labOp: labOp, labSession: labSession, setSetting: setSetting, reset: reset, KEY: KEY };
 })(window.BIOLAB = window.BIOLAB || {});

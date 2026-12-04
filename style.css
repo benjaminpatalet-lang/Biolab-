@@ -159,3 +159,18 @@ dialog::backdrop{background:rgba(5,12,28,.6)}
 .stat b{display:block;font-size:1.5rem;color:var(--accent)}
 .snaps{display:grid;gap:10px}.snaps figure{margin:0}.snaps figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
 .chip{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+/* cours détaillés */
+.cours .lead{font-size:1.05rem}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin-bottom:4px}
+.toc .chip{white-space:nowrap;flex:none}
+.cours h2{font-size:1.2rem;display:flex;gap:8px;align-items:baseline}
+.secno{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;flex:none}
+.callout{border-radius:12px;padding:10px 12px;margin:12px 0;border:1px solid var(--line);background:var(--card2)}
+.callout b{display:block;margin-bottom:2px}
+.callout.key{border-left:5px solid var(--accent)}
+.callout.warn{border-left:5px solid var(--danger)}
+.callout.math{border-left:5px solid var(--accent2)}
+.callout ul{margin:.2em 0}
+caption{caption-side:top;text-align:left;font-weight:700;padding:4px 0}
+.check{background:var(--card2)}
