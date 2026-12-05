@@ -134,6 +134,38 @@
   Q('adn', 'Structure de l\'ADN', 3, 'comp', 'Pourquoi une molécule d\'ADN riche en paires G-C résiste-t-elle mieux à la chaleur ?', ['Parce que G-C est liée par 3 liaisons hydrogène, contre 2 pour A-T', 'Parce que G et C sont des purines', 'Parce que G-C contient du ribose', 'Parce que G-C est liée par des liaisons covalentes'], 0,
     'Plus de liaisons hydrogène à rompre : la séparation des brins demande plus d\'énergie.');
 
+  /* ---------------- Chapitre 2 : localisation et nature de l'IG (cours du professeur) ---------------- */
+  Q('adn', 'Localisation de l\'IG', 1, 'qcm', 'Dans l\'expérience de l\'amibe sectionnée, la partie qui régénère une amibe entière est :', ['La partie anucléée', 'La partie nucléée', 'Les deux parties', 'Aucune'], 1,
+    'La partie nucléée contient le noyau : l\'information génétique est localisée dans le noyau.');
+  Q('adn', 'Localisation de l\'IG', 2, 'qcm', 'Dans l\'expérience de Griffith, les souris meurent quand on leur injecte :', ['Des bactéries R vivantes', 'Des bactéries S tuées seules', 'Un mélange de bactéries S tuées et R vivantes', 'Des bactéries R tuées'], 2,
+    'Le mélange S tuées + R vivantes tue les souris : les R ont été transformées en S par une substance des S tuées.');
+  Q('adn', 'Localisation de l\'IG', 2, 'qcm', 'Quelle substance est à l\'origine de la transformation des bactéries R en S ?', ['Les protéines', 'L\'ADN', 'Les lipides', 'L\'eau'], 1,
+    'On en déduit que la substance transformante est l\'ADN.');
+  Q('adn', 'Localisation de l\'IG', 1, 'vf', 'Chez les bactéries, l\'ADN est enfermé dans un noyau délimité par une membrane.', VF, 1,
+    'Faux : les procaryotes n\'ont pas de véritable noyau ; l\'ADN forme une boucle unique libre dans le cytoplasme.');
+  Q('adn', 'Structure de l\'ADN', 1, 'qcm', 'Les travaux de Watson et Crick (1953) ont montré que l\'ADN est :', ['Monocaténaire', 'En double hélice, bicaténaire', 'Formé d\'acides aminés', 'Un sucre'], 1,
+    'Deux chaînes désoxyribonucléiques enroulées en double hélice : l\'ADN est bicaténaire.');
+  Q('adn', 'Structure de l\'ADN', 2, 'qcm', 'Que montre la règle de Chargaff (1950) ?', ['A = C et T = G', 'A = T et C = G', 'A + T = C + G toujours', 'A = U'], 1,
+    'Dans une molécule d\'ADN, la quantité d\'adénine égale celle de thymine et la quantité de cytosine celle de guanine.');
+  Q('adn', 'Structure de l\'ADN', 2, 'qcm', 'Une molécule d\'ADN contient 22 % de cytosine. Le pourcentage d\'adénine est :', ['22 %', '28 %', '44 %', '56 %'], 1,
+    'C = G = 22 %, donc A + T = 56 % et A = T = 28 %.');
+  Q('adn', 'Structure de l\'ADN', 2, 'qcm', 'Quelle liaison est la plus fragile dans l\'ADN et unit les deux brins ?', ['La liaison covalente', 'La liaison hydrogène', 'La liaison ionique', 'La liaison peptidique'], 1,
+    'Les liaisons hydrogène entre bases face à face sont plus fragiles que les liaisons covalentes du squelette.');
+  Q('adn', 'ADN et ARN', 1, 'qcm', 'Quel sucre contient l\'ARN ?', ['Désoxyribose', 'Ribose', 'Glucose', 'Amidon'], 1,
+    'L\'ARN contient du ribose ; l\'ADN contient du désoxyribose.');
+  Q('adn', 'ADN et ARN', 1, 'qcm', 'Quelle base remplace la thymine dans l\'ARN ?', ['L\'adénine', 'L\'uracile', 'La guanine', 'La cytosine'], 1,
+    'L\'uracile (U) remplace la thymine dans l\'ARN.');
+  Q('adn', 'ADN et ARN', 2, 'qcm', 'Quel est le rôle de l\'ARNt ?', ['Constituer le ribosome', 'Faire le lien entre un codon et un acide aminé', 'Stocker l\'IG', 'Réaliser la réplication'], 1,
+    'L\'ARNt est l\'adaptateur entre le codon et l\'acide aminé. ARNm : support de l\'IG ; ARNr : constituant des ribosomes.');
+  Q('adn', 'ADN et ARN', 2, 'qcm', 'Après coloration au vert de méthyle – pyronine, la chromatine est verte. Elle contient donc :', ['De l\'ARN', 'De l\'ADN', 'Des lipides', 'Du glycogène'], 1,
+    'Le vert de méthyle colore l\'ADN en vert, la pyronine l\'ARN en rose.');
+  Q('adn', 'Séquences : ADN', 1, 'qcm', 'Quel est le brin complémentaire de A A G C T ?', ['T T C G A', 'T T C G U', 'A A G C T', 'C C T A G'], 0,
+    'A↔T et G↔C : TTCGA. Pas de U dans l\'ADN.');
+  Q('adn', 'Séquences : transcription', 2, 'qcm', 'Un brin transcrit s\'écrit T A C G G T. L\'ARNm correspondant est :', ['A U G C C A', 'A T G C C A', 'U A C G G U', 'A U G C C U'], 0,
+    'T→A, A→U, C→G, G→C, G→C, T→A : AUGCCA.');
+  Q('adn', 'ADN et ARN', 3, 'comp', 'Pourquoi dit-on que « l\'ADN fait l\'ARN et l\'ARN fait la protéine » ?', ['Parce que l\'ARN est copié sur l\'ADN par transcription, puis lu par les ribosomes pour fabriquer les protéines par traduction', 'Parce que l\'ADN se transforme en ARN puis en protéine', 'Parce que les protéines fabriquent l\'ADN', 'Parce que l\'ARN est plus long que l\'ADN'], 0,
+    'Transcription : ADN → ARNm (dans le noyau). Traduction : ARNm → protéine (au niveau des ribosomes).');
+
   /* ---------------- Module E : réplication ---------------- */
   Q('replication', 'Réplication', 1, 'qcm', 'À quel moment la réplication de l\'ADN a-t-elle lieu ?', ['Pendant la phase S de l\'interphase', 'Pendant l\'anaphase', 'Pendant la cytocinèse', 'Pendant la traduction'], 0, 'Avant la division, en phase S de l\'interphase.');
   Q('replication', 'Réplication', 1, 'qcm', 'Quelle enzyme ouvre la double hélice ?', ['ADN polymérase', 'Hélicase', 'Ligase', 'ARN polymérase'], 1, 'L\'hélicase rompt les liaisons hydrogène entre les bases.');
