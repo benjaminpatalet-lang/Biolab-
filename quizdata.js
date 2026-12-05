@@ -200,6 +200,57 @@
   Q('mutations', 'Mutations', 3, 'qcm', 'Dans la drépanocytose, le codon GAG devient GTG (Glu → Val). Il s\'agit d\'une mutation :', ['Silencieuse', 'Faux-sens', 'Non-sens', 'Par délétion'], 1, 'Un acide aminé est remplacé par un autre : faux-sens (le changement modifie l\'hémoglobine).');
   Q('mutations', 'Mutations', 2, 'qcm', 'Pourquoi certaines substitutions sont-elles silencieuses ?', ['Parce que l\'ADN n\'est pas lu', 'Parce que le code génétique est redondant', 'Parce que la protéine est toujours réparée', 'Parce que l\'ARN corrige l\'erreur'], 1, 'Plusieurs codons peuvent coder le même acide aminé (par exemple GAA et GAG pour Glu).');
 
+  /* ---------------- Chapitre 3 : expression de l'information génétique (cours du professeur) ---------------- */
+  Q('proteines', 'Transcription', 1, 'qcm', 'Quelle enzyme réalise la transcription ?', ['L\'ADN polymérase', 'L\'ARN polymérase', 'L\'ARNt synthétase', 'La ligase'], 1,
+    'La transcription est réalisée par l\'ARN polymérase, qui écarte les deux brins et fixe les nucléotides libres complémentaires.');
+  Q('proteines', 'Transcription', 1, 'qcm', 'Où se déroule la transcription chez les eucaryotes ?', ['Dans le noyau', 'Dans le cytoplasme', 'Dans le lysosome', 'Dans le ribosome'], 0,
+    'Dans le noyau. L\'ARNm sort ensuite par un pore nucléaire.');
+  Q('proteines', 'Transcription', 2, 'qcm', 'Un brin transcrit s\'écrit T A C G G T. L\'ARNm est :', ['A U G C C A', 'U A C G G U', 'A T G C C A', 'A U G G G U'], 0,
+    'T→A, A→U, C→G, G→C, G→C, T→A : AUGCCA.');
+  Q('proteines', 'Transcription', 2, 'qcm', 'On dispose du brin non transcrit A T G C C A. Le moyen le plus rapide d\'obtenir l\'ARNm est :', ['Prendre le complément', 'Remplacer les T par des U', 'Écrire la séquence à l\'envers', 'Remplacer les A par des U'], 1,
+    'Le brin non transcrit a la même séquence que l\'ARNm, avec des T à la place des U : AUGCCA.');
+  Q('proteines', 'Transcription', 2, 'qcm', 'Où est transcrit l\'ARN ribosomal ?', ['Dans le nucléole', 'Dans le cytoplasme', 'Dans le Golgi', 'Dans la mitochondrie uniquement'], 0,
+    'L\'ARNr est transcrit dans le noyau, dans un site spécial : le nucléole.');
+  Q('proteines', 'Code génétique', 1, 'qcm', 'Un codon est :', ['Un triplet de nucléotides de l\'ARNm', 'Un acide aminé', 'Un triplet de l\'ARNt', 'Une paire de bases'], 0,
+    'Un codon est un triplet de nucléotides successifs de l\'ARNm. Le triplet de l\'ARNt est l\'anticodon.');
+  Q('proteines', 'Code génétique', 1, 'qcm', 'Quels sont les codons stop ?', ['AUG, UAA, UGA', 'UAA, UAG, UGA', 'CCC, AAA, UAG', 'AUG, UGG, UAG'], 1,
+    'UAA, UAG et UGA ne codent aucun acide aminé.');
+  Q('proteines', 'Code génétique', 2, 'qcm', 'Le code génétique est dit redondant parce que :', ['Un codon code plusieurs acides aminés', 'Un acide aminé peut être codé par plusieurs codons', 'Les codons se chevauchent', 'Il est le même chez tous les êtres vivants'], 1,
+    'Redondance = plusieurs codons pour un même acide aminé.');
+  Q('proteines', 'Code génétique', 2, 'qcm', 'Le code génétique est dit non chevauchant parce que :', ['Un nucléotide ne peut appartenir qu\'à un seul codon', 'Il y a des codons stop', 'Il est redondant', 'Il est universel'], 0,
+    'Sur la longueur de l\'ARNm, un même nucléotide ne peut pas appartenir à deux codons voisins.');
+  Q('proteines', 'Code génétique', 3, 'vf', 'Le code génétique est universel sans aucune exception.', VF, 1,
+    'Dans le cours, l\'exception citée est la paramécie, chez qui un codon stop code la glutamine.');
+  Q('proteines', 'Traduction', 1, 'qcm', 'L\'anticodon de l\'ARNt qui apporte la méthionine est :', ['AUG', 'UAC', 'TAC', 'CAU'], 1,
+    'Le codon AUG est complémentaire de l\'anticodon UAC.');
+  Q('proteines', 'Traduction', 2, 'qcm', 'Une liaison peptidique unit :', ['Le COOH d\'un acide aminé et le NH₂ du suivant', 'Deux bases complémentaires', 'Un ARNt et un codon', 'Deux sous-unités du ribosome'], 0,
+    'La liaison peptidique relie le groupement COOH d\'un acide aminé au groupement amine NH₂ du suivant.');
+  Q('proteines', 'Traduction', 2, 'qcm', 'La terminaison de la traduction est provoquée par :', ['L\'arrivée sur AUG', 'L\'arrivée sur un codon stop', 'Le manque d\'ARNt', 'La fin de la transcription'], 1,
+    'Le polypeptide est libéré et les deux sous-unités du ribosome se séparent.');
+  Q('proteines', 'Traduction', 2, 'qcm', 'Un ARNm est AUG AAA UGA GCC. La protéine est :', ['Met – Lys – Ala', 'Met – Lys', 'Met – Lys – Stop – Ala', 'Met'], 1,
+    'AUG = Met, AAA = Lys, UGA = stop. GCC vient après le stop : il n\'est pas traduit.');
+  Q('proteines', 'Traduction', 3, 'comp', 'Pourquoi la traduction peut-elle commencer avant la fin de la transcription chez les procaryotes ?', ['Parce qu\'il n\'y a pas de membrane nucléaire : l\'ADN baigne dans le cytoplasme', 'Parce que leurs ribosomes sont plus gros', 'Parce que leur ARNm n\'a pas de codon stop', 'Parce qu\'ils n\'ont pas d\'ARNt'], 0,
+    'Sans membrane nucléaire, les ribosomes lisent les premiers codons de l\'ARNm pendant qu\'il est encore transcrit.');
+  Q('proteines', 'Traduction', 3, 'comp', 'Dans le ribosome, que se passe-t-il après la formation de la liaison peptidique entre Met et le 2e acide aminé ?', ['Le ribosome glisse d\'un codon, l\'ARNt libre part, l\'ARNt portant le dipeptide occupe le site P', 'Le ribosome quitte l\'ARNm', 'Les deux sous-unités se séparent', 'L\'ARNt reste fixé au site A'], 0,
+    'Le ribosome glisse d\'un codon : le site A est libéré pour recevoir l\'ARNt suivant.');
+  /* ---------------- Chapitre 3 : mutations ---------------- */
+  Q('mutations', 'Types de mutations', 1, 'qcm', 'Une mutation génique ponctuelle est :', ['Une modification d\'une seule paire de nucléotides', 'Une perte de chromosome', 'Un changement de protéine', 'Une division cellulaire'], 0,
+    'Ponctuelle : une seule paire de nucléotides est modifiée.');
+  Q('mutations', 'Types de mutations', 1, 'qcm', 'Un codon muté qui code pour le même acide aminé produit une mutation :', ['Non-sens', 'Silencieuse', 'Décalante', 'Faux-sens'], 1,
+    'Grâce à la redondance du code, la chaîne polypeptidique ne change pas : mutation silencieuse.');
+  Q('mutations', 'Types de mutations', 2, 'qcm', 'AUG devient GUA. Quel type de mutation ?', ['Substitution', 'Inversion', 'Insertion', 'Délétion'], 1,
+    'Les bases du triplet sont retournées : inversion (Met → Val).');
+  Q('mutations', 'Types de mutations', 2, 'qcm', 'Un codon UAU (Tyr) devient UAA. C\'est une mutation :', ['Silencieuse', 'Faux-sens', 'Non-sens', 'Décalante'], 2,
+    'UAA est un codon stop : arrêt prématuré de la synthèse du polypeptide.');
+  Q('mutations', 'Types de mutations', 2, 'qcm', 'Pourquoi l\'insertion et la délétion sont-elles dites décalantes ?', ['Parce qu\'elles décalent le cadre de lecture par les ribosomes', 'Parce qu\'elles changent la taille de la cellule', 'Parce qu\'elles créent un codon stop', 'Parce qu\'elles sont toujours silencieuses'], 0,
+    'L\'ajout ou la perte d\'une base décale la lecture de tous les codons suivants.');
+  Q('mutations', 'Types de mutations', 2, 'qcm', 'Quelles mutations sont qualifiées de neutres ?', ['Non-sens et décalantes', 'Silencieuses et faux-sens conservatrices', 'Insertions et délétions', 'Toutes les mutations'], 1,
+    'Elles ne modifient pas la fonction biologique du polypeptide.');
+  Q('mutations', 'Types de mutations', 3, 'comp', 'Un gène normal donne Met – Leu – Pro – Ala. Un mutant donne Met – Leu. De quelle mutation s\'agit-il ?', ['Silencieuse', 'Faux-sens conservatrice', 'Non-sens', 'Inversion sans conséquence'], 2,
+    'La protéine est raccourcie : un codon stop est apparu. C\'est une mutation non-sens.');
+  Q('mutations', 'Types de mutations', 3, 'comp', 'Dans un faux-sens, comment décide-t-on s\'il est conservateur ou non conservateur ?', ['Selon que la fonction du polypeptide change ou non', 'Selon le nombre de bases', 'Selon le chromosome', 'Selon la position du codon stop'], 0,
+    'Fonction conservée : conservateur. Fonction modifiée : non conservateur.');
+
   /* ---------------- Module G : transcription et traduction ---------------- */
   Q('proteines', 'Transcription', 1, 'qcm', 'La transcription produit :', ['Une protéine', 'Un ARN messager', 'Une nouvelle molécule d\'ADN', 'Un acide aminé'], 1, 'Elle copie un gène en ARN messager.');
   Q('proteines', 'Transcription', 1, 'qcm', 'Quelle base est présente dans l\'ARN à la place de la thymine ?', ['Adénine', 'Uracile', 'Guanine', 'Cytosine'], 1, 'L\'ARN contient de l\'uracile (U) qui s\'apparie avec A.');

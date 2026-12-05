@@ -11,6 +11,8 @@
   var PRESETS = [
     { id: 'etude', label: 'Gène d\'étude', seq: 'ATGGCTGAATTCAAGGGTTGCCCATAA',
       note: 'Gène fictif de 27 nucléotides : 9 codons (Met–Ala–Glu–Phe–Lys–Gly–Cys–Pro–Stop).' },
+    { id: 'cours', label: 'Exemple du cours', seq: 'ATGCTCCCCGCATAA',
+      note: 'Exemple de ton cours, écrit sur le brin codant : ARNm AUG-CUC-CCC-GCA = Met–Leu–Pro–Ala, suivi d\'un codon stop. Essaie : CCC → CCG (silencieuse), inversion de ATG (→ GTA, Val), délétion d\'un C.' },
     { id: 'globine', label: 'β-globine (début)', seq: 'ATGGTGCACCTGACTCCTGAGGAGAAGTCTGCCGTTACTTAA',
       note: 'Début réel du gène de la β-globine (chaîne de l\'hémoglobine), tronqué, avec un codon stop ajouté. Essaie de remplacer le A du nucléotide 17 par un T : GAG → GTG (Glu → Val), c\'est la mutation de la drépanocytose.' }
   ];
@@ -19,6 +21,7 @@
     ['missense', 'Mutation faux-sens', 'Change un acide aminé en un autre par une substitution.'],
     ['nonsense', 'Mutation non-sens', 'Fais apparaître un codon stop trop tôt (TAA, TAG ou TGA).'],
     ['frameshift', 'Décalage du cadre de lecture', 'Insère ou supprime 1 nucléotide.'],
+    ['inversion', 'Inversion', 'Retourne un triplet (ex. ATG → GTA) et regarde l\'acide aminé obtenu.'],
     ['inframe', 'Insertion / délétion en phase', 'Insère ou supprime 3 nucléotides d\'affilée.']
   ];
   var MAXLEN = 60;
@@ -47,8 +50,8 @@
       var cls = 'codon' + (row && row.stop && row.read ? ' read-stop' : '') + (row && !row.read ? ' unread' : '');
       var nts = grp.map(function (c, j) {
         var idx = i + j, t = c.tag ? ' ' + c.tag : '', sel = opts.sel === idx ? ' sel' : '';
-        var tag = c.tag === 'ins' ? '<span class="tag">+</span>' : c.tag === 'sub' ? '<span class="tag">↻</span>' : c.tag === 'del' ? '<span class="tag">✕</span>' : '';
-        var lab = (c.tag === 'ins' ? 'ajouté ' : c.tag === 'sub' ? 'remplacé ' : c.tag === 'del' ? 'supprimé ' : '') + c.b + ', nucléotide ' + (idx + 1);
+        var tag = c.tag === 'ins' ? '<span class="tag">+</span>' : c.tag === 'sub' ? '<span class="tag">↻</span>' : c.tag === 'del' ? '<span class="tag">✕</span>' : c.tag === 'inv' ? '<span class="tag">⇄</span>' : '';
+        var lab = (c.tag === 'ins' ? 'ajouté ' : c.tag === 'sub' ? 'remplacé ' : c.tag === 'del' ? 'supprimé ' : c.tag === 'inv' ? 'inversé ' : '') + c.b + ', nucléotide ' + (idx + 1);
         return opts.tap ? '<button class="nt' + t + sel + '" data-b="' + c.b + '" data-pos="' + idx + '" aria-label="' + lab + '">' + c.b + tag + '</button>'
           : '<span class="nt' + t + '" data-b="' + c.b + '" role="img" aria-label="' + lab + '">' + c.b + tag + '</span>';
       }).join('');
@@ -77,7 +80,7 @@
       '<p class="small muted">Brin codant lu de gauche à droite, par codons de 3 nucléotides à partir du 1ᵉʳ (ATG).</p></div>' +
       '<div class="card"><h3>2. Expérience</h3>' +
       '<div class="opts-row" role="group" aria-label="Type de mutation">' +
-      '<button class="chip" data-mode="sub" aria-pressed="true">Substitution</button><button class="chip" data-mode="ins" aria-pressed="false">Insertion</button><button class="chip" data-mode="del" aria-pressed="false">Délétion</button></div>' +
+      '<button class="chip" data-mode="sub" aria-pressed="true">Substitution</button><button class="chip" data-mode="ins" aria-pressed="false">Insertion</button><button class="chip" data-mode="del" aria-pressed="false">Délétion</button><button class="chip" data-mode="inv" aria-pressed="false">Inversion</button></div>' +
       '<div class="field"><span id="lab-poslab">Position</span><div class="stepper"><button class="btn icon" data-step="-1" aria-label="Position précédente">−</button><output id="lab-pos" aria-live="polite">1</output><button class="btn icon" data-step="1" aria-label="Position suivante">+</button></div></div>' +
       '<div class="field" id="lab-baserow"><span>Nucléotide</span><div class="row" role="group" aria-label="Choisir le nucléotide">' +
       ['A', 'T', 'G', 'C'].map(function (b) { return '<button class="nbtn" data-b="' + b + '" data-pick="' + b + '" aria-pressed="false">' + b + '</button>'; }).join('') + '</div></div>' +
@@ -98,7 +101,7 @@
 
     function render() {
       var st = state(), seq = st.seq, len = seq.length, otr = G.translate(orig()), mtr = G.translate(seq);
-      var maxPos = mode === 'ins' ? len : len - 1;
+      var maxPos = mode === 'ins' ? len : (mode === 'inv' ? len - 3 : len - 1);
       pos = Math.max(0, Math.min(pos, maxPos));
       $('lab-presets').innerHTML = PRESETS.map(function (p, i) { return '<button class="chip" data-preset="' + i + '" aria-pressed="' + (i === pre) + '">' + esc(p.label) + '</button>'; }).join('');
       $('lab-note').textContent = PRESETS[pre].note;
@@ -123,13 +126,14 @@
       for (k = 0; k < ops.length; k++) {
         var o = ops[k], before = G.buildState(orig(), ops.slice(0, k)).seq;
         h += '<li>' + (o.type === 'sub' ? 'Substitution : nucléotide ' + (o.pos + 1) + ', ' + before[o.pos] + ' → ' + o.base
+          : o.type === 'inv' ? 'Inversion des nucléotides ' + (o.pos + 1) + ' à ' + (o.pos + 3) + ' (' + before.substr(o.pos, 3) + ' → ' + before.substr(o.pos, 3).split('').reverse().join('') + ')'
           : o.type === 'ins' ? 'Insertion de ' + o.base + ' avant le nucléotide ' + (o.pos + 1) : 'Délétion du nucléotide ' + (o.pos + 1) + ' (' + before[o.pos] + ')') + '</li>';
       }
       $('lab-hist').innerHTML = h || '<li class="muted" style="list-style:none">Aucune opération pour l\'instant.</li>';
       // contrôles
       $('lab-pos').textContent = (pos + 1);
-      $('lab-poslab').textContent = mode === 'ins' ? 'Insérer avant le nucléotide n°' : (mode === 'sub' ? 'Remplacer le nucléotide n°' : 'Supprimer le nucléotide n°');
-      $('lab-baserow').style.display = mode === 'del' ? 'none' : '';
+      $('lab-poslab').textContent = mode === 'inv' ? 'Inverser le triplet à partir du nucléotide n°' : mode === 'ins' ? 'Insérer avant le nucléotide n°' : (mode === 'sub' ? 'Remplacer le nucléotide n°' : 'Supprimer le nucléotide n°');
+      $('lab-baserow').style.display = (mode === 'del' || mode === 'inv') ? 'none' : '';
       Array.prototype.forEach.call(host.querySelectorAll('[data-mode]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
       Array.prototype.forEach.call(host.querySelectorAll('[data-pick]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.pick === base)); });
       host.querySelector('[data-act=undo]').disabled = !ops.length;
@@ -148,6 +152,11 @@
       } else if (mode === 'ins') {
         if (len >= MAXLEN) { msg = 'Séquence trop longue pour l\'affichage (' + MAXLEN + ' max).'; render(); return; }
         op = { type: 'ins', pos: pos, base: base };
+      } else if (mode === 'inv') {
+        var sg = st.seq.substr(pos, 3);
+        if (sg.length < 3) { msg = 'Il faut 3 nucléotides à partir de cette position.'; render(); return; }
+        if (sg === sg.split('').reverse().join('')) { msg = 'Ce triplet (' + sg + ') se lit pareil à l\'envers : l\'inversion ne change rien. Choisis-en un autre.'; render(); return; }
+        op = { type: 'inv', pos: pos, len: 3 };
       } else {
         if (len <= 3) { msg = 'Il reste trop peu de nucléotides.'; render(); return; }
         op = { type: 'del', pos: pos };
@@ -155,6 +164,7 @@
       ops.push(op); msg = '';
       if (B.store) B.store.labOp();
       var kind = G.classify(orig(), state().seq).kind;
+      if (op.type === 'inv') { seen.inversion = true; if (B.store) { var d0 = B.store.get(); d0.lab.done = d0.lab.done || {}; d0.lab.done.inversion = true; done = d0.lab.done; B.store.save(); } }
       if (kind !== 'none') { seen[kind] = true; if (B.store) { var d = B.store.get(); d.lab.done = d.lab.done || {}; d.lab.done[kind] = true; done = d.lab.done; B.store.save(); } }
       if (hooks.onOp) hooks.onOp(op);
       render();

@@ -117,6 +117,7 @@ dl.defs dt{font-weight:700;margin-top:.7em;color:var(--accent)}dl.defs dd{margin
 .nts{display:inline-flex}
 .nt{display:inline-flex;align-items:center;justify-content:center;min-width:1.15em;padding:2px 1px;font-weight:700;font-size:1.05rem}
 .nt.ins{background:var(--b-a);color:#111;border-radius:4px;text-decoration:underline}
+.nt.inv{background:var(--yellow);color:#111;border-radius:4px;outline:2px dotted var(--accent2)}
 .nt.sub{background:var(--accent2);color:#fff;border-radius:4px;outline:2px dashed var(--yellow)}
 .nt.del{text-decoration:line-through;color:var(--danger);opacity:.8}
 .codon{display:inline-flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:8px;padding:3px 5px;background:var(--card2)}

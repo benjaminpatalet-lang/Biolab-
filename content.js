@@ -19,7 +19,7 @@
       tabs: [['experiences', 'Expériences'], ['schema', 'Schéma'], ['sequences', 'Séquences'], ['fiche', 'Fiche']] },
     { id: 'replication', letter: 'E', icon: '👯', title: 'Réplication de l\'ADN', sub: 'Hélicase, ADN polymérase, ligase, semi-conservatif',
       tabs: [['anim', 'Animation'], ['fiche', 'Fiche']] },
-    { id: 'mutations', letter: 'F', icon: '🧪', title: 'Mutations génétiques', sub: 'Laboratoire : insertion, délétion, substitution',
+    { id: 'mutations', letter: 'F', icon: '🧪', title: 'Mutations génétiques', sub: 'Substitution, inversion, insertion, délétion : conséquences',
       tabs: [['labo', 'Laboratoire'], ['fiche', 'Fiche']] },
     { id: 'proteines', letter: 'G', icon: '🏭', title: 'Transcription et traduction', sub: 'De l\'ADN à la protéine',
       tabs: [['trans', 'Transcription'], ['trad', 'Traduction'], ['fiche', 'Fiche']] }
@@ -198,12 +198,14 @@
   FICHES.mutations = {
     model: 'Dans le laboratoire, le gène est lu à partir du premier nucléotide, en codons de 3 nucléotides (cadre de lecture fixe). Séquences de cours : gène fictif court, ou début du gène de la β-globine (tronqué, avec un codon stop ajouté).',
     defs: [
-      ['Mutation génique', 'Modification de la séquence de nucléotides d\'un gène : substitution, insertion (addition) ou délétion.'],
+      ['Mutation génique', 'Modification de la séquence de nucléotides d\'un gène : substitution, inversion, insertion (addition) ou délétion.'],
+      ['Inversion', 'Des nucléotides d\'un segment sont retournés (ex. AUG → GUA, Met → Val).'],
       ['Substitution', 'Un nucléotide est remplacé par un autre (la longueur ne change pas).'],
       ['Mutation silencieuse', 'Le codon change mais code le même acide aminé : la protéine est inchangée.'],
-      ['Mutation faux-sens', 'Un acide aminé est remplacé par un autre.'],
+      ['Mutation faux-sens', 'Un acide aminé est remplacé par un autre. Conservatrice si la fonction ne change pas, non conservatrice si elle change.'],
+      ['Mutations neutres', 'Silencieuses et faux-sens conservatrices : la fonction du polypeptide est conservée.'],
       ['Mutation non-sens', 'Un codon stop apparaît : la protéine est raccourcie.'],
-      ['Décalage du cadre de lecture', 'Insertion ou délétion d\'un nombre de nucléotides non multiple de 3 : tous les codons situés après la mutation sont modifiés.'],
+      ['Mutation décalante', 'Insertion ou délétion : elle décale le cadre de lecture. Décalage du cadre de lecture : insertion ou délétion d\'un nombre de nucléotides non multiple de 3 : tous les codons situés après la mutation sont modifiés.'],
       ['Anomalie chromosomique', 'Modification du nombre ou de la structure des chromosomes (ex. trisomie 21 : trois chromosomes 21). Ce n\'est pas une mutation génique.']
     ],
     simple: [
@@ -212,7 +214,7 @@
       'Seules les mutations des cellules reproductrices (lignée germinale) sont transmises à la descendance.',
       'Exemple : drépanocytose — GAG → GTG dans le gène de la β-globine, Glu → Val : mutation faux-sens.'
     ],
-    steps: ['Repérer le type de modification (substitution, insertion, délétion).', 'Découper en codons à partir de l\'ATG.', 'Traduire avec le code génétique et comparer.', 'Conclure : silencieuse, faux-sens, non-sens, décalage du cadre.'],
+    steps: ['Repérer le type de modification (substitution, inversion, insertion, délétion).', 'Découper en codons à partir de l\'ATG.', 'Traduire avec le code génétique et comparer.', 'Conclure : silencieuse, faux-sens, non-sens, décalage du cadre.'],
     devoir: [
       'Savoir justifier qu\'une insertion de 1 nucléotide décale le cadre de lecture et qu\'une insertion de 3 le conserve.',
       'Comparer deux séquences de protéines pour qualifier la mutation.',

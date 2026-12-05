@@ -91,6 +91,9 @@
         }
       } else if (op.type === 'ins') {
         cells.splice(Math.min(Math.max(op.pos, 0), cells.length), 0, { b: op.base, tag: 'ins', o: -1 });
+      } else if (op.type === 'inv') {
+        var L = op.len || 3, a0 = Math.max(0, op.pos), seg = cells.slice(a0, a0 + L).reverse();
+        if (seg.length > 1) { seg.forEach(function (c) { c.tag = 'inv'; if (c.o >= 0) origMarks[c.o] = 'inv'; }); Array.prototype.splice.apply(cells, [a0, seg.length].concat(seg)); }
       } else if (op.type === 'del') {
         var rem = cells.splice(op.pos, 1)[0];
         if (rem && rem.o >= 0) origMarks[rem.o] = 'del';
@@ -126,9 +129,19 @@
         return { kind: 'nonsense', label: 'Mutation non-sens',
           text: 'Un codon stop apparaît trop tôt : la traduction s\'arrête prématurément et la protéine est raccourcie.' };
       }
+      var fam = {}; 'Ala Val Leu Ile Met Phe Trp Pro Gly'.split(' ').forEach(function (a) { fam[a] = 'apolaire'; });
+      'Ser Thr Cys Tyr Asn Gln'.split(' ').forEach(function (a) { fam[a] = 'polaire'; });
+      'Asp Glu'.split(' ').forEach(function (a) { fam[a] = 'acide'; }); 'Lys Arg His'.split(' ').forEach(function (a) { fam[a] = 'basique'; });
+      var chg = [], q; for (q = 0; q < pm.protein.length && q < po.protein.length; q++) if (pm.protein[q] !== po.protein[q]) chg.push([po.protein[q], pm.protein[q]]);
+      var hint = '';
+      if (chg.length === 1) {
+        var A1 = chg[0][0], A2 = chg[0][1];
+        hint = fam[A1] && fam[A1] === fam[A2]
+          ? ' Ici ' + A1 + ' et ' + A2 + ' sont de la même famille chimique (' + fam[A1] + ') : la mutation est probablement conservatrice (la fonction change peu).'
+          : ' Ici ' + A1 + ' (' + (fam[A1] || '?') + ') et ' + A2 + ' (' + (fam[A2] || '?') + ') sont de familles différentes : la mutation est probablement non conservatrice (la fonction peut changer).';
+      }
       return { kind: 'missense', label: 'Mutation faux-sens',
-        text: 'Un acide aminé est remplacé par un autre : la protéine a la même longueur mais une séquence différente ' +
-          '(l\'effet dépend de la position et de l\'acide aminé).' };
+        text: 'Un acide aminé est remplacé par un autre : la protéine a la même longueur mais une séquence différente. Si la fonction ne change pas, le faux-sens est dit conservateur ; si elle change, non conservateur.' + hint };
     }
     return { kind: 'inframe', label: diff > 0 ? 'Insertion en phase' : 'Délétion en phase',
       text: 'Le nombre de nucléotides modifiés est un multiple de 3 : le cadre de lecture est conservé après la mutation, ' +

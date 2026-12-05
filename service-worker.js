@@ -1,11 +1,11 @@
 /* BIOLAB — Service Worker : met toute l'application en cache à la première visite
    pour qu'elle fonctionne ensuite hors connexion. Stratégie : cache d'abord,
    puis réseau (et mise à jour du cache). Change CACHE_VERSION à chaque modification. */
-const CACHE_VERSION = 'biolab-v1.5.0';
+const CACHE_VERSION = 'biolab-v1.6.0';
 const FILES = [
   './', './index.html', './style.css', './app.js', './manifest.json',
   './engine.js', './store.js', './genetics.js', './content.js', './quizdata.js',
-  './scenes.js', './schemas.js', './organites.js', './experiences.js', './atelier.js', './lab.js', './quiz.js', './cours.js', './cours-mitose.js', './cours-cellule.js', './cours-adn.js',
+  './scenes.js', './schemas.js', './organites.js', './experiences.js', './atelier.js', './lab.js', './quiz.js', './cours.js', './cours-mitose.js', './cours-cellule.js', './cours-adn.js', './cours-proteines.js', './cours-mutations.js',
   './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'
 ];
 
