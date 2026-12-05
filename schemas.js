@@ -228,7 +228,7 @@
     function draw(v) {
       view = v; svg.innerHTML = ''; svg.setAttribute('viewBox', '0 0 ' + v.vb[0] + ' ' + v.vb[1]);
       v.build(svg, hot);
-      parts.innerHTML = v.parts.map(function (p) { return '<button class="chip" data-part="' + p + '" aria-pressed="false">' + esc(cfg.info[p].n.replace(/ \(.*/, '')) + '</button>'; }).join('');
+      parts.innerHTML = v.parts.map(function (p, i) { return '<button class="chip" data-part="' + p + '" aria-pressed="false">' + (v.numbered ? (i + 1) + ' · ' : '') + esc(cfg.info[p].n.replace(/ \(.*/, '')) + '</button>'; }).join('');
       Array.prototype.forEach.call(host.querySelectorAll('[data-view]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v.id)); });
       selected = null; showIntro();
     }
@@ -255,7 +255,18 @@
     return { svg: s, caption: v.cap };
   }
 
+  /** Vignette statique pour une liste de vues quelconque (utilisée par organites.js). */
+  function snapOf(views, info, viewId) {
+    var v = views.filter(function (x) { return x.id === viewId; })[0] || views[0];
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 ' + v.vb[0] + ' ' + v.vb[1]); s.setAttribute('class', 'snap'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', v.cap);
+    v.build(s, hotMaker({ info: info }));
+    Array.prototype.forEach.call(s.querySelectorAll('.hot'), function (g) { g.removeAttribute('tabindex'); g.removeAttribute('role'); g.classList.remove('hot'); });
+    return { svg: s, caption: v.cap };
+  }
+
   B.schemas = {
+    _tools: { txt: txt, line: line, hotMaker: hotMaker, explorer: explorer, snapOf: snapOf },
     cell: function (host) { return explorer(host, { views: CELL_VIEWS, info: CELL_INFO }); },
     dna: function (host) { return explorer(host, { views: [DNA_VIEW], info: DNA_INFO, partner: DNA_VIEW.partner, legend: DNA_LEGEND }); },
     snap: snap, DNA_LEGEND: DNA_LEGEND

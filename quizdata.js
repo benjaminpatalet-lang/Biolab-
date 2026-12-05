@@ -33,6 +33,34 @@
   Q('cellule', 'Chromosomes et chromatides', 2, 'qcm', 'Quelle structure maintient ensemble les deux chromatides sœurs ?', ['Le fuseau', 'Le centromère', 'L\'enveloppe nucléaire', 'Le nucléole'], 1,
     'Le centromère est la région où les chromatides sœurs sont attachées ; c\'est aussi le point d\'ancrage des fibres du fuseau.');
 
+  /* ---------------- Chapitre 1 : organisation de la cellule (cours du professeur) ---------------- */
+  Q('cellule', 'Cellule animale et végétale', 1, 'qcm', 'Quel organite est présent dans la cellule animale et absent de la cellule végétale ?', ['Le chloroplaste', 'Le centriole', 'La mitochondrie', 'Le noyau'], 1,
+    'Le centriole caractérise la cellule animale. Le chloroplaste est propre à la cellule végétale ; mitochondrie et noyau sont communs.', ['Il est propre à la cellule végétale.', '', 'Elle existe dans les deux types de cellules.', 'Il existe dans les deux types de cellules.']);
+  Q('cellule', 'Cellule animale et végétale', 1, 'qcm', 'La membrane pectocellulosique est constituée de :', ['Lipides et protéines', 'Cellulose et pectine', 'Amidon et glycogène', 'ADN et ARN'], 1,
+    'Cellulose et pectine, d\'où son nom. Elle assure la rigidité de la cellule végétale.', ['Cela décrit la membrane plasmique.', '', 'Ce sont des réserves glucidiques.', 'Ce sont des acides nucléiques.']);
+  Q('cellule', 'Cellule animale et végétale', 1, 'vf', 'La cellule végétale ne possède pas de mitochondries.', VF, 1,
+    'Faux : elle en possède, comme la cellule animale. Elle a en plus des chloroplastes.');
+  Q('cellule', 'Cellule animale et végétale', 1, 'qcm', 'Quelle est la réserve glucidique de la cellule animale ?', ['Amidon', 'Glycogène', 'Huile', 'Graisse'], 1,
+    'Glycogène chez l\'animal, amidon chez le végétal. Les réserves lipidiques sont la graisse (animal) et l\'huile (végétal).');
+  Q('cellule', 'Organites : énergie', 1, 'qcm', 'Où se déroule la respiration cellulaire ?', ['Dans le noyau', 'Dans la mitochondrie', 'Dans le lysosome', 'Dans la vacuole'], 1,
+    'La mitochondrie est le siège de la respiration cellulaire, qui produit de l\'ATP : c\'est la centrale énergétique.');
+  Q('cellule', 'Organites : énergie', 2, 'qcm', 'Les invaginations de la membrane interne du chloroplaste sont :', ['Des crêtes perpendiculaires au grand axe', 'Des thylakoïdes parallèles au grand axe', 'Des dictyosomes', 'Des plasmodesmes'], 1,
+    'Dans le chloroplaste, les invaginations sont parallèles au grand axe (thylakoïdes, empilés en grana). Les crêtes perpendiculaires sont celles de la mitochondrie.');
+  Q('cellule', 'Organites : énergie', 2, 'qcm', 'Quel point est commun à la mitochondrie et au chloroplaste ?', ['La photosynthèse', 'La présence d\'ADN et de ribosomes', 'La présence de thylakoïdes', 'Une membrane unique'], 1,
+    'Les deux ont une double membrane, un espace intermembranaire, des ribosomes et de l\'ADN.');
+  Q('cellule', 'Organites : synthèse', 1, 'qcm', 'Où sont synthétisés les hormones stéroïdes et le cholestérol ?', ['RER', 'REL', 'Lysosome', 'Ribosome libre'], 1,
+    'Le réticulum endoplasmique lisse synthétise les composés lipidiques : phospholipides, cholestérol, hormones stéroïdes.');
+  Q('cellule', 'Organites : synthèse', 2, 'qcm', 'Quel organite conditionne et exporte les substances fabriquées par le RE ?', ['Le lysosome', 'L\'appareil de Golgi', 'La mitochondrie', 'Le peroxysome'], 1,
+    'L\'appareil de Golgi (dictyosomes) contrôle, conditionne et exporte ; il est très développé dans les cellules sécrétrices.');
+  Q('cellule', 'Organites : fonctions', 1, 'qcm', 'Le lysosome intervient dans :', ['La photosynthèse', 'La dégradation de molécules', 'La production d\'ATP', 'La synthèse des lipides'], 1,
+    'Rempli d\'enzymes digestives, il dégrade acides nucléiques, protéines, lipides et polysaccharides.');
+  Q('cellule', 'Organites : fonctions', 2, 'qcm', 'Une cellule est dans un milieu plus concentré qu\'elle. L\'eau :', ['Entre dans la cellule', 'Sort de la cellule', 'Ne bouge pas', 'Devient du glycogène'], 1,
+    'Osmose : l\'eau passe de la solution la moins concentrée (la cellule) vers la plus concentrée (le milieu).');
+  Q('cellule', 'Organites : fonctions', 3, 'comp', 'Une cellule sécrète en grande quantité une hormone protéique. Quel enchaînement d\'organites est correct ?', ['Golgi → ribosomes du RER → membrane plasmique', 'Ribosomes du RER → appareil de Golgi → membrane plasmique', 'Lysosome → RER → noyau', 'Chloroplaste → Golgi → vacuole'], 1,
+    'La protéine est fabriquée sur les ribosomes du RER, conditionnée par Golgi, puis exportée par fusion des vésicules de sécrétion avec la membrane plasmique.');
+  Q('cellule', 'Cellule animale et végétale', 3, 'comp', 'Pourquoi une cellule végétale placée dans l\'eau pure n\'éclate-t-elle pas ?', ['Parce que l\'eau ne peut pas entrer', 'Parce que la membrane pectocellulosique, rigide, la soutient', 'Parce que les chloroplastes absorbent l\'eau', 'Parce que le noyau régule la pression'], 1,
+    'L\'eau entre dans la vacuole par osmose, mais la membrane pectocellulosique, squelettique, soutient la cellule.');
+
   /* ---------------- Module B : mitose ---------------- */
   Q('mitose', 'Mitose : résultat', 1, 'qcm', 'Une mitose produit :', ['Deux cellules filles identiques à la cellule mère', 'Quatre cellules haploïdes', 'Deux cellules haploïdes différentes', 'Une cellule à 4n chromosomes'], 0,
     'La mitose conserve le nombre de chromosomes (2n → 2n) et l\'information génétique : deux cellules filles génétiquement identiques.');

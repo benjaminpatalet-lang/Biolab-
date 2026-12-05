@@ -9,8 +9,8 @@
 
   /* tabs : [identifiant, libellé] — le premier onglet est celui ouvert par défaut */
   var MODULES = [
-    { id: 'cellule', letter: 'A', icon: '🔬', title: 'Cellule et chromosomes', sub: 'Noyau, chromatine, chromosomes, homologues, 2n / n',
-      tabs: [['schema', 'Schéma'], ['fiche', 'Fiche']] },
+    { id: 'cellule', letter: 'A', icon: '🔬', title: 'Cellule et organites', sub: 'Organites, cellule animale / végétale, noyau, chromosomes',
+      tabs: [['organites', 'Organites'], ['schema', 'Noyau et chromosomes'], ['fiche', 'Fiche']] },
     { id: 'mitose', letter: 'B', icon: '🔄', title: 'Mitose', sub: 'Une cellule → deux cellules identiques',
       tabs: [['anim', 'Animation'], ['fiche', 'Fiche']] },
     { id: 'meiose', letter: 'C', icon: '🎲', title: 'Méiose', sub: 'Une cellule 2n → quatre cellules n',

@@ -112,6 +112,8 @@
       current = B.cours.render(inner, id); S.markViewed(id + ':cours');
     } else if (tab === 'fiche') {
       inner.innerHTML = ficheHTML(m); fillSnaps(m, inner); S.markViewed(id + ':fiche');
+    } else if (tab === 'organites') {
+      current = B.organites.mount(inner); S.markViewed(id + ':organites');
     } else if (tab === 'schema') {
       current = id === 'cellule' ? B.schemas.cell(inner) : B.schemas.dna(inner);
     } else if (tab === 'labo') {
