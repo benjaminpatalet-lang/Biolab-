@@ -312,5 +312,19 @@
     '100 codons pour les acides aminés (300 nucléotides) + 1 codon stop (3 nucléotides) = 303.');
   Q('proteines', 'Code génétique', 3, 'qcm', 'Combien de codons stop compte le code génétique standard ?', ['1', '2', '3', '4'], 2, 'UAA, UAG et UGA (soit TAA, TAG, TGA sur le brin codant).');
 
+  /* Chapitre 5 — brassage (cours du professeur) */
+  Q('meiose', 'Méiose : divisions', 2, 'qcm', 'Comment s\'appelle la brève interphase entre méiose I et méiose II ?', ['G₁', 'Interkinèse', 'Phase S', 'Prophase'], 1, 'L\'interkinèse : il n\'y a pas de duplication d\'ADN.');
+  Q('meiose', 'Méiose : divisions', 2, 'qcm', 'Dans quels organes se déroule la méiose ?', ['Tous les organes', 'Les gonades', 'Le foie', 'La peau'], 1, 'Elle ne s\'effectue que dans les gonades (testicules et ovaires).');
+  Q('meiose', 'Méiose : divisions', 2, 'qcm', 'Que forme chaque paire de chromosomes homologues appariés en prophase I ?', ['Un chiasma', 'Une tétrade (bivalent)', 'Un fuseau', 'Un nucléole'], 1, 'Deux chromosomes de deux chromatides chacun forment une tétrade.');
+  Q('meiose', 'Méiose : divisions', 3, 'qcm', 'Pourquoi les centromères ne se divisent-ils pas en anaphase I ?', ['Ils n\'existent pas', 'Chaque chromosome entier à deux chromatides migre vers un pôle', 'L\'ADN n\'est pas répliqué', 'Le fuseau a disparu'], 1, 'Ce sont des chromosomes entiers qui migrent ; les centromères ne se divisent qu\'en anaphase II.');
+  Q('meiose', 'Méiose : divisions', 3, 'vf', 'La méiose II est très comparable à une mitose ordinaire.', VF, 0, 'Les centromères se divisent et les chromatides migrent.');
+  Q('meiose', 'Quantité d\'ADN', 3, 'qcm', 'Pendant la méiose, la quantité d\'ADN d\'une cellule passe de Q à :', ['2Q, puis Q, puis Q/2', 'Q, puis 2Q', '2Q, puis Q/2 directement', 'Q/2 puis Q'], 0, 'Réplication (Q → 2Q), anaphase I (→ Q), anaphase II (→ Q/2).');
+  Q('meiose', 'Brassage génétique', 2, 'qcm', 'Une cellule a 2n = 8. Combien de gamètes différents par brassage interchromosomique ?', ['4', '8', '16', '64'], 2, 'n = 4 paires : 2⁴ = 16.');
+  Q('meiose', 'Brassage génétique', 2, 'qcm', 'Chez l\'être humain, combien de gamètes différents par brassage interchromosomique ?', ['46', '2²³ = 8 388 608', '2⁴⁶', '23²'], 1, 'n = 23 : 2²³.');
+  Q('meiose', 'Brassage génétique', 2, 'qcm', 'Le crossing-over se produit :', ['En prophase I', 'En anaphase I', 'En anaphase II', 'En télophase II'], 0, 'Entre chromosomes homologues appariés, aux chiasmas.');
+  Q('meiose', 'Brassage génétique', 3, 'qcm', 'Un chromosome AB et son homologue ab échangent un fragment. On obtient aussi :', ['AA et bb', 'Ab et aB', 'aa et BB', 'Rien de nouveau'], 1, 'Chromosomes recombinés Ab et aB.');
+  Q('meiose', 'Brassage génétique', 3, 'qcm', 'Nombre de zygotes différents possibles chez l\'homme (sans crossing-over) ?', ['2²³', '2⁴⁶', '46', '23'], 1, '2²³ × 2²³ = 2⁴⁶ = 4²³.');
+  Q('meiose', 'Brassage génétique', 3, 'vf', 'Le crossing-over échange des portions de chromatides entre chromosomes de paires différentes.', VF, 1, 'Il a lieu entre chromosomes homologues.');
+
   B.quizdata = list;
 })(window.BIOLAB = window.BIOLAB || {});
