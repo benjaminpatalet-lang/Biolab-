@@ -89,6 +89,44 @@
   Q('mitose', 'Mitose : phases', 1, 'qcm', 'La cytocinèse correspond à :', ['La division du cytoplasme', 'La réplication de l\'ADN', 'La condensation des chromosomes', 'La séparation des chromatides'], 0,
     'La cytocinèse sépare le cytoplasme et donne les deux cellules filles.');
 
+  /* ---------------- Chapitre 4 : transmission conforme (cours du professeur) ---------------- */
+  Q('mitose', 'Mitose : phases', 1, 'qcm', 'Pendant quelle phase de la mitose les chromosomes sont-ils disposés sur la plaque équatoriale ?', ['Prophase', 'Métaphase', 'Anaphase', 'Télophase'], 1,
+    'En métaphase, les centromères sont fixés au fuseau dans le plan équatorial : c\'est le meilleur moment pour réaliser le caryotype.');
+  Q('mitose', 'Mitose : phases', 1, 'qcm', 'Qu\'appelle-t-on ascension polaire ?', ['La montée des chromosomes vers l\'équateur', 'La migration des chromatides vers les pôles par raccourcissement des fibres chromosomiques', 'La formation du fuseau', 'La disparition du nucléole'], 1,
+    'En anaphase, chaque chromatide se dirige vers un pôle : c\'est l\'ascension polaire.');
+  Q('mitose', 'Mitose : phases', 2, 'qcm', 'Quel événement caractérise la télophase ?', ['Individualisation des chromosomes', 'Disposition en plan équatorial', 'Reconstitution de la membrane nucléaire et du nucléole, puis division du cytoplasme', 'Réplication de l\'ADN'], 2,
+    'En télophase les noyaux se reconstituent ; la cytodiérèse divise le cytoplasme.');
+  Q('mitose', 'Mitose : phases', 2, 'qcm', 'Comment se fait la cytodiérèse chez une cellule végétale ?', ['Par étranglement équatorial', 'Par un phragmoplaste', 'Par un aster', 'Elle ne se fait pas'], 1,
+    'La paroi squelettique empêche l\'étranglement : le phragmoplaste (vésicules golgiennes) forme la nouvelle paroi.');
+  Q('mitose', 'Mitose : phases', 2, 'qcm', 'Chez les végétaux supérieurs, d\'où partent les fibres du fuseau ?', ['Des asters', 'Des calottes polaires', 'Du nucléole', 'Des centrioles'], 1,
+    'Pas de centrosomes ni d\'asters : le fuseau se forme à partir des calottes polaires.');
+  Q('mitose', 'Mitose : phases', 3, 'qcm', 'Une cellule 2n = 6 est en anaphase. Combien de chromosomes (à une chromatide) compte-t-on dans la cellule ?', ['3', '6', '12', '24'], 2,
+    'Les 6 chromosomes à 2 chromatides donnent 12 chromatides séparées, donc 12 chromosomes à une chromatide (6 par pôle).');
+  Q('mitose', 'Mitose : résultat', 1, 'qcm', 'Quel rôle la colchicine joue-t-elle en agronomie ?', ['Elle empêche la formation du fuseau achromatique', 'Elle accélère la réplication', 'Elle détruit l\'ADN', 'Elle forme le phragmoplaste'], 0,
+    'Elle bloque la mitose alors que l\'ADN est doublé : on obtient une polyploïdie.');
+  Q('mitose', 'Mitose : résultat', 2, 'qcm', 'Quelle est l\'importance de la mitose chez l\'embryon ?', ['Former les gamètes', 'Augmenter rapidement le nombre de cellules et édifier un organisme pluricellulaire', 'Réduire le nombre de chromosomes', 'Brasser les gènes'], 1,
+    'Les mitoses embryonnaires conduisent à l\'augmentation rapide du nombre de cellules.');
+  Q('mitose', 'Mitose : phases', 1, 'qcm', 'Pendant quelle période la quantité d\'ADN d\'une cellule passe-t-elle de Q à 2Q ?', ['G₁', 'S', 'G₂', 'M'], 1,
+    'En phase S (synthèse ou duplication de l\'ADN).');
+  Q('mitose', 'Mitose : phases', 2, 'qcm', 'Que représente la phase G₀ ?', ['Une phase de la mitose', 'Une phase hors du cycle pour les cellules non engagées dans la division', 'La phase de réplication', 'La phase de contrôle final'], 1,
+    'Les cellules non engagées dans la division sont dans une phase hors du cycle : G₀.');
+  Q('mitose', 'Caryotype', 1, 'qcm', 'Qu\'est-ce qu\'un caryotype ?', ['L\'ensemble des gènes d\'une cellule', 'L\'ensemble des chromosomes d\'une espèce rangés par paires et par taille décroissante', 'Un type de noyau', 'Un schéma du fuseau'], 1,
+    'Le caryotype est le classement des chromosomes par paires et par taille.');
+  Q('mitose', 'Caryotype', 1, 'qcm', 'Quelle est la formule chromosomique d\'un homme ?', ['44 autosomes + XX', '44 autosomes + XY', '46 autosomes + XY', '23 autosomes + XY'], 1,
+    '44 autosomes + XY : 46 chromosomes, soit 23 paires.');
+  Q('mitose', 'Caryotype', 2, 'qcm', 'Une espèce a 2n = 64 (cheval). Que vaut n ?', ['16', '32', '64', '128'], 1,
+    'n = 32 paires de chromosomes (cellules haploïdes : 32 chromosomes).');
+  Q('mitose', 'Caryotype', 2, 'vf', 'Les autosomes sont les chromosomes sexuels.', VF, 1,
+    'Faux : les autosomes sont les chromosomes des cellules du corps ; les chromosomes sexuels sont les gonosomes.');
+  Q('mitose', 'Mitose : phases', 3, 'comp', 'Pourquoi la mitose assure-t-elle le maintien du caryotype d\'une cellule à l\'autre ?', ['Parce que l\'ADN doublé en phase S est réparti également entre les deux cellules filles', 'Parce que les homologues se séparent', 'Parce que le nombre de chromosomes est divisé par deux', 'Parce que le crossing-over a lieu'], 0,
+    'La quantité d\'ADN doublée est répartie de façon égale : chaque cellule fille retrouve Q et le même caryotype.');
+  Q('replication', 'Réplication', 1, 'qcm', 'Comment s\'appellent les points où commence le dégrafage des deux brins ?', ['Centromères', 'Yeux de réplication', 'Codons', 'Chiasmas'], 1,
+    'Le dégrafage commence à des points appelés yeux de réplication.');
+  Q('replication', 'Réplication', 2, 'qcm', 'Pourquoi dit-on que la réplication est semi-conservative ?', ['Chaque molécule-fille contient un brin ancien et un brin néoformé', 'Seule la moitié de l\'ADN est copiée', 'Les deux brins anciens restent ensemble', 'Chaque molécule-fille a deux brins nouveaux'], 0,
+    'Chaque molécule-fille garde un brin ancien (brin conservé) et reçoit un brin néoformé.');
+  Q('replication', 'Réplication', 2, 'qcm', 'Un brin d\'ADN mère est A G C T. Le brin néoformé complémentaire est :', ['T C G A', 'U C G A', 'A G C T', 'T C G U'], 0,
+    'A↔T et G↔C : TCGA. Pas de U dans l\'ADN.');
+
   /* ---------------- Module C : méiose ---------------- */
   Q('meiose', 'Méiose : divisions', 1, 'qcm', 'À partir d\'une cellule diploïde, la méiose produit :', ['Deux cellules diploïdes identiques', 'Quatre cellules haploïdes génétiquement différentes', 'Quatre cellules diploïdes', 'Deux cellules haploïdes identiques'], 1,
     'Deux divisions successives donnent 4 cellules haploïdes, toutes différentes grâce au brassage.');
