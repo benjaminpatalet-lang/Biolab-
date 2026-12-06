@@ -313,7 +313,7 @@
   Q('proteines', 'Code génétique', 3, 'qcm', 'Combien de codons stop compte le code génétique standard ?', ['1', '2', '3', '4'], 2, 'UAA, UAG et UGA (soit TAA, TAG, TGA sur le brin codant).');
 
   /* Chapitre 5 — brassage (cours du professeur) */
-  Q('meiose', 'Méiose : divisions', 2, 'qcm', 'Comment s\'appelle la brève interphase entre méiose I et méiose II ?', ['G₁', 'Interkinèse', 'Phase S', 'Prophase'], 1, 'L\'interkinèse : il n\'y a pas de duplication d\'ADN.');
+  Q('meiose', 'Méiose : divisions', 2, 'qcm', 'Comment s\'appelle la brève interphase entre méiose I et méiose II ?', ['G₁', 'Intersynèse', 'Phase S', 'Prophase'], 1, 'L\'intersynèse : il n\'y a pas de duplication d\'ADN.');
   Q('meiose', 'Méiose : divisions', 2, 'qcm', 'Dans quels organes se déroule la méiose ?', ['Tous les organes', 'Les gonades', 'Le foie', 'La peau'], 1, 'Elle ne s\'effectue que dans les gonades (testicules et ovaires).');
   Q('meiose', 'Méiose : divisions', 2, 'qcm', 'Que forme chaque paire de chromosomes homologues appariés en prophase I ?', ['Un chiasma', 'Une tétrade (bivalent)', 'Un fuseau', 'Un nucléole'], 1, 'Deux chromosomes de deux chromatides chacun forment une tétrade.');
   Q('meiose', 'Méiose : divisions', 3, 'qcm', 'Pourquoi les centromères ne se divisent-ils pas en anaphase I ?', ['Ils n\'existent pas', 'Chaque chromosome entier à deux chromatides migre vers un pôle', 'L\'ADN n\'est pas répliqué', 'Le fuseau a disparu'], 1, 'Ce sont des chromosomes entiers qui migrent ; les centromères ne se divisent qu\'en anaphase II.');

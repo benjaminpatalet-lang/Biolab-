@@ -1,7 +1,7 @@
 /* BIOLAB — Service Worker : met toute l'application en cache à la première visite
    pour qu'elle fonctionne ensuite hors connexion. Stratégie : cache d'abord,
    puis réseau (et mise à jour du cache). Change CACHE_VERSION à chaque modification. */
-const CACHE_VERSION = 'biolab-v1.8.0';
+const CACHE_VERSION = 'biolab-v1.8.1';
 const FILES = [
   './', './index.html', './style.css', './app.js', './manifest.json',
   './engine.js', './store.js', './genetics.js', './content.js', './quizdata.js',

@@ -214,7 +214,7 @@
       pair(st, 0, 145, 112, 90, 0, 8); pair(st, 3, 222, 138, 90, 0, 8);
       pair(st, 1, 145, 278, 90, 0, 8); pair(st, 2, 222, 302, 90, 0, 8);
     }
-    add({ name: 'Télophase I et cytocinèse I', text: 'Deux cellules filles se forment, chacune avec un noyau. Elles sont haploïdes : n = 2 chromosomes, mais chacun possède encore 2 chromatides. Il n\'y a PAS de nouvelle réplication de l\'ADN avant la deuxième division.',
+    add({ name: 'Télophase I et cytocinèse I', text: 'Deux cellules filles se forment, chacune avec un noyau. Elles sont haploïdes : n = 2 chromosomes, mais chacun possède encore 2 chromatides. Entre les deux divisions, la brève interphase s\'appelle l\'intersynèse (interkinèse dans d\'autres livres) : il n\'y a PAS de nouvelle réplication de l\'ADN avant la deuxième division.',
       events: ['2 cellules haploïdes (n = 2)', 'Chaque chromosome a encore 2 chromatides', 'Aucune réplication de l\'ADN avant la méiose II'], count: 'Chaque cellule : 2 chromosomes à 2 chromatides (n = 2)' }, function (st) {
       st.cond = 0.85; st.spin = 0; st.s1 = 1; st.nT = 1; st.nB = 1; setPole(st, 0, 180, 78, 0); setPole(st, 1, 180, 342, 0); td1(st);
     });

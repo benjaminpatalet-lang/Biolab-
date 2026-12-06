@@ -35,7 +35,7 @@
         { p: `<b>b) Métaphase I.</b> Les tétrades se disposent à l'équateur du fuseau de division. Les extrémités des bras de chaque bivalent se rangent dans la plaque équatoriale, alors que les centromères des deux chromosomes homologues sont situés de part et d'autre de celle-ci. Le chiasma glisse vers l'extrémité des bras.` },
         { p: `<b>c) Anaphase I.</b> Contrairement à ce qui se passe dans la mitose ordinaire, il n'y a pas séparation des deux chromatides d'un chromosome au niveau du centromère. En effet, ce sont des <b>chromosomes entiers</b>, formés de deux chromatides, qui migrent à chaque pôle de la cellule, car les centromères ne se divisent pas : chacun d'eux entraîne deux chromatides dans sa migration. Les deux centromères homologues de chaque tétrade migrent vers les deux pôles opposés de la cellule : les <b>chromosomes homologues sont ainsi séparés</b>. C'est un aspect fondamental de la méiose, qui a pour conséquence la présence à chaque pôle de la cellule de n chromosomes déjà clivés (fissurés).` },
         { p: `<b>d) Télophase I.</b> Le fuseau achromatique disparaît. Chaque lot de chromosomes s'entoure d'une membrane nucléaire et la cytodiérèse donne deux cellules à n chromosomes à deux chromatides.` },
-        { p: `<b>L'interphase brève (interkinèse).</b> Pendant la brève interphase qui sépare ces deux divisions (réductionnelle et équationnelle), il n'y a <b>pas de duplication d'ADN</b>. Ce type d'interphase est appelé <b>interkinèse</b>.` },
+        { p: `<b>L'interphase brève (intersynèse).</b> Pendant la brève interphase qui sépare ces deux divisions (réductionnelle et équationnelle), il n'y a <b>pas de duplication d'ADN</b>. Ce type d'interphase est appelé <b>intersynèse</b> (on la trouve aussi sous le nom d'<i>interkinèse</i> ou <i>intercinèse</i> dans d'autres livres).` },
         { table: { cap: `Comptage en méiose I (modèle 2n = 4)`, head: [`Étape`, `Ce qu'on voit`, `Chromosomes × chromatides`], rows: [
           [`Avant la méiose (G₂)`, `Cellule 2n, ADN répliqué`, `4 × 2`],
           [`Prophase I`, `2 tétrades (2 paires d'homologues appariés), chiasmas`, `4 × 2`],
@@ -44,7 +44,7 @@
           [`Télophase I`, `2 cellules à n = 2 chromosomes à 2 chromatides`, `2 × 2 par cellule`] ] } },
         { warn: [`En anaphase I, ce sont les <b>chromosomes homologues</b> qui se séparent, pas les chromatides. La séparation des chromatides se fait en anaphase II.`, `Il n'y a <b>pas de réplication</b> de l'ADN entre méiose I et méiose II.`] },
         { check: { q: `Qu'est-ce qui se sépare en anaphase I ?`, o: [`Les deux chromatides de chaque chromosome`, `Les deux chromosomes homologues de chaque paire`, `Les deux brins de l'ADN`, `Les deux cellules`], a: 1, why: `Les centromères ne se divisent pas : chaque chromosome entier (à deux chromatides) migre vers un pôle. Les homologues sont séparés.` } },
-        { check: { q: `Comment s'appelle l'interphase brève entre les deux divisions ?`, o: [`G₁`, `Interkinèse`, `Interphase longue`, `Cytodiérèse`], a: 1, why: `L'interkinèse : pas de duplication d'ADN entre les deux divisions.` } },
+        { check: { q: `Comment s'appelle l'interphase brève entre les deux divisions ?`, o: [`G₁`, `Intersynèse`, `Interphase longue`, `Cytodiérèse`], a: 1, why: `L'intersynèse : pas de duplication d'ADN entre les deux divisions.` } },
         { check: { q: `Comment s'appelle l'ensemble de deux chromosomes homologues appariés, formés chacun de deux chromatides ?`, o: [`Un chiasma`, `Une tétrade`, `Un centromère`, `Un fuseau`], a: 1, why: `Chaque paire de chromosomes (deux chromosomes de deux chromatides chacun) forme une tétrade, aussi appelée bivalent.` } }
       ] },
 
@@ -130,7 +130,7 @@
       ] },
 
       { title: `À retenir pour l'examen`, short: `À retenir`, topic: `Méiose : phases`, blocks: [
-        { key: [`Méiose = deux divisions (réductionnelle I, équationnelle II), 4 cellules à n chromosomes, dans les gonades.`, `Prophase I : bivalents, tétrades, chiasmas. Anaphase I : les homologues se séparent (centromères non divisés). Interkinèse : pas de réplication. Anaphase II : les centromères se divisent.`, `ADN : Q → 2Q (S) → Q (anaphase I) → Q/2 (anaphase II).`, `Brassage interchromosomique : 2ⁿ (n = 23 : 8 388 608). Brassage intrachromosomique : crossing-over, en prophase I.`, `Fécondation : 2²³ × 2²³ = 2⁴⁶ = 4²³ zygotes possibles.`] },
+        { key: [`Méiose = deux divisions (réductionnelle I, équationnelle II), 4 cellules à n chromosomes, dans les gonades.`, `Prophase I : bivalents, tétrades, chiasmas. Anaphase I : les homologues se séparent (centromères non divisés). Intersynèse : pas de réplication. Anaphase II : les centromères se divisent.`, `ADN : Q → 2Q (S) → Q (anaphase I) → Q/2 (anaphase II).`, `Brassage interchromosomique : 2ⁿ (n = 23 : 8 388 608). Brassage intrachromosomique : crossing-over, en prophase I.`, `Fécondation : 2²³ × 2²³ = 2⁴⁶ = 4²³ zygotes possibles.`] },
         { p: `<b>Erreurs fréquentes</b>` },
         { ul: [`Dire que les chromatides se séparent en anaphase I.`, `Oublier qu'il n'y a pas de réplication entre les deux divisions.`, `Écrire que la méiose donne deux cellules.`, `Confondre n et 2n, ou chromosome et chromatide.`, `Appliquer 2ⁿ en comptant n comme le nombre de chromosomes plutôt que de paires.`, `Attribuer le crossing-over à l'anaphase.`] }
       ] },
